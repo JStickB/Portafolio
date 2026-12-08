@@ -177,18 +177,14 @@
               <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-blue-600/20 via-sky-400/15 to-teal-400/20 blur-xl" aria-hidden="true"></div>
 
               <div class="relative surface-card rounded-[1.75rem] p-3">
-                <div class="relative aspect-[4/4.6] rounded-[1.25rem] overflow-hidden bg-slate-900">
-                  <!--
-                    Para usar tu foto real:
-                    1. Guarda tu imagen en: assets/foto-perfil.jpg
-                    2. Cambia el atributo src abajo a: src="assets/foto-perfil.jpg"
-                  -->
+                <div class="relative aspect-[4/4.6] rounded-[1.25rem] overflow-hidden bg-slate-900 ring-1 ring-inset ring-black/10">
                   <img
-                    src="assets/avatar-placeholder.svg"
+                    src="assets/foto-perfil.jpg"
                     alt="Foto de perfil de Jonathan Barreto"
-                    class="w-full h-full object-cover object-center"
-                    width="400"
-                    height="460"
+                    class="w-full h-full object-cover object-[center_22%]"
+                    width="480"
+                    height="640"
+                    fetchpriority="high"
                   >
                 </div>
 
@@ -425,23 +421,36 @@
             </article>
           </div>
 
-          <!-- Education & Certifications card -->
+          <!-- Education & Certifications cards -->
           <aside class="lg:col-span-4 space-y-5 reveal">
+            <!-- Estudios -->
             <div class="surface-card rounded-2xl p-6">
               <h3 class="text-base font-bold text-ink flex items-center gap-2">
                 <svg class="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
                 </svg>
-                Educación &amp; Certificación
+                Estudios
+              </h3>
+              <ul class="mt-4 space-y-4">
+                <li class="border-l-2 border-[var(--accent)] pl-3.5">
+                  <p class="text-sm font-semibold text-ink">Computación e Informática</p>
+                  <p class="text-xs text-muted mt-0.5">IDAT • 2009 – 2011</p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Cursos y certificaciones -->
+            <div class="surface-card rounded-2xl p-6">
+              <h3 class="text-base font-bold text-ink flex items-center gap-2">
+                <svg class="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                </svg>
+                Cursos y certificaciones
               </h3>
               <ul class="mt-4 space-y-4">
                 <li class="border-l-2 border-[var(--accent)] pl-3.5">
                   <p class="text-sm font-semibold text-ink">Desarrollo de Aplicaciones Empresariales con Visual Studio</p>
                   <p class="text-xs text-muted mt-0.5">Cibertec • 2026</p>
-                </li>
-                <li class="border-l-2 border-[var(--border-strong)] pl-3.5">
-                  <p class="text-sm font-semibold text-ink">Computación e Informática</p>
-                  <p class="text-xs text-muted mt-0.5">IDAT • 2009 – 2011</p>
                 </li>
               </ul>
             </div>

@@ -1,0 +1,349 @@
+/* ==========================================================================
+   Portafolio — Jonathan Barreto
+   Modern CSS Color Scheme & Light/Dark Tokens (following modern-web-guidance)
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Raw palette tokens */
+  --bg-page-light: #f8fafc;
+  --bg-page-dark: #090d16;
+
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #111827;
+
+  --bg-surface-subtle-light: #f1f5f9;
+  --bg-surface-subtle-dark: #172033;
+
+  --bg-nav-light: rgba(248, 250, 252, 0.82);
+  --bg-nav-dark: rgba(9, 13, 22, 0.82);
+
+  --border-subtle-light: #e2e8f0;
+  --border-subtle-dark: #1e293b;
+
+  --border-strong-light: #cbd5e1;
+  --border-strong-dark: #334155;
+
+  --text-primary-light: #0f172a;
+  --text-primary-dark: #f8fafc;
+
+  --text-secondary-light: #475569;
+  --text-secondary-dark: #cbd5e1;
+
+  --text-muted-light: #64748b;
+  --text-muted-dark: #94a3b8;
+
+  --accent-light: #1d4ed8;
+  --accent-dark: #38bdf8;
+
+  --accent-hover-light: #1e40af;
+  --accent-hover-dark: #7dd3fc;
+
+  --accent-contrast-light: #ffffff;
+  --accent-contrast-dark: #082f49;
+
+  --accent-soft-light: rgba(29, 78, 216, 0.08);
+  --accent-soft-dark: rgba(56, 189, 248, 0.12);
+
+  --accent-border-light: rgba(29, 78, 216, 0.22);
+  --accent-border-dark: rgba(56, 189, 248, 0.28);
+
+  --teal-light: #0f766e;
+  --teal-dark: #2dd4bf;
+
+  --teal-soft-light: rgba(15, 118, 110, 0.09);
+  --teal-soft-dark: rgba(45, 212, 191, 0.12);
+
+  --amber-light: #b45309;
+  --amber-dark: #fbbf24;
+
+  --amber-soft-light: rgba(180, 83, 9, 0.1);
+  --amber-soft-dark: rgba(251, 191, 36, 0.12);
+
+  --shadow-card-light: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  --shadow-card-dark: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+
+  --grid-dot-light: rgba(15, 23, 42, 0.06);
+  --grid-dot-dark: rgba(148, 163, 184, 0.08);
+
+  /* Semantic tokens resolved automatically by light-dark() */
+  --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+  --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+  --bg-surface-subtle: light-dark(var(--bg-surface-subtle-light), var(--bg-surface-subtle-dark));
+  --bg-nav: light-dark(var(--bg-nav-light), var(--bg-nav-dark));
+
+  --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+  --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+
+  --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+  --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+  --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+
+  --accent: light-dark(var(--accent-light), var(--accent-dark));
+  --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+  --accent-contrast: light-dark(var(--accent-contrast-light), var(--accent-contrast-dark));
+  --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+  --accent-border: light-dark(var(--accent-border-light), var(--accent-border-dark));
+
+  --teal: light-dark(var(--teal-light), var(--teal-dark));
+  --teal-soft: light-dark(var(--teal-soft-light), var(--teal-soft-dark));
+
+  --amber: light-dark(var(--amber-light), var(--amber-dark));
+  --amber-soft: light-dark(var(--amber-soft-light), var(--amber-soft-dark));
+
+  --shadow-card: light-dark(var(--shadow-card-light), var(--shadow-card-dark));
+  --grid-dot: light-dark(var(--grid-dot-light), var(--grid-dot-dark));
+
+  /* Browser native UI theming */
+  accent-color: var(--accent);
+  --scrollbar-track: light-dark(#f1f5f9, #0f172a);
+  --scrollbar-thumb: light-dark(#94a3b8, #334155);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Reflect <meta name="color-scheme"> override back into CSS color-scheme */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Legacy scrollbar fallback */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+/* Base typography & layout */
+html {
+  scroll-behavior: smooth;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle architectural dot grid on hero */
+.hero-grid {
+  background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+/* Semantic utility classes bound to light-dark() tokens */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-card-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 220ms ease,
+              box-shadow 220ms ease;
+}
+
+.surface-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-border);
+}
+
+.surface-subtle {
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.nav-glass {
+  background-color: var(--bg-nav);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.text-ink {
+  color: var(--text-primary);
+}
+
+.text-body {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.bg-accent-soft {
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+}
+
+.badge-teal {
+  background-color: var(--teal-soft);
+  color: var(--teal);
+  border: 1px solid color-mix(in srgb, var(--teal) 26%, transparent);
+}
+
+.badge-amber {
+  background-color: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid color-mix(in srgb, var(--amber) 28%, transparent);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.tech-pill {
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.tech-pill:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.filter-tab {
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: all 160ms ease;
+}
+
+.filter-tab:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-surface-subtle);
+}
+
+.filter-tab[aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+/* ==========================================================================
+   Theme Toggle Icon Branching (CSS-driven, zero dependency on .dark class)
+   Shows the action icon for the *opposite* of the currently active theme:
+   - When currently LIGHT -> show moon icon ("Cambiar a tema oscuro")
+   - When currently DARK  -> show sun icon ("Cambiar a tema claro")
+   ========================================================================== */
+.theme-toggle .theme-option-light {
+  display: none;
+}
+
+.theme-toggle .theme-option-dark {
+  display: inline-flex;
+}
+
+/* System is dark and not explicitly forced to light */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .theme-option-dark {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .theme-option-light {
+    display: inline-flex;
+  }
+}
+
+/* Explicitly forced to dark */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .theme-option-dark {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .theme-option-light {
+  display: inline-flex;
+}
+
+/* Subtle reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .surface-card-hover:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: none;
+  }
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}

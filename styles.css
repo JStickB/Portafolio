@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Portafolio — Jonathan Barreto
-   Modern CSS Color Scheme & Light/Dark Tokens (following modern-web-guidance)
+   Portafolio - Jonathan Barreto
+   Editorial Architecture Design System (Light & Dark via color-scheme + light-dark)
    ========================================================================== */
 
 :root {
@@ -8,30 +8,30 @@
 
   /* Raw palette tokens */
   --bg-page-light: #f8fafc;
-  --bg-page-dark: #090d16;
+  --bg-page-dark: #070b14;
 
   --bg-surface-light: #ffffff;
-  --bg-surface-dark: #111827;
+  --bg-surface-dark: #0f1624;
 
   --bg-surface-subtle-light: #f1f5f9;
-  --bg-surface-subtle-dark: #172033;
+  --bg-surface-subtle-dark: #141e30;
 
-  --bg-nav-light: rgba(248, 250, 252, 0.82);
-  --bg-nav-dark: rgba(9, 13, 22, 0.82);
+  --bg-nav-light: rgba(248, 250, 252, 0.86);
+  --bg-nav-dark: rgba(7, 11, 20, 0.86);
 
   --border-subtle-light: #e2e8f0;
-  --border-subtle-dark: #1e293b;
+  --border-subtle-dark: #1d283a;
 
   --border-strong-light: #cbd5e1;
-  --border-strong-dark: #334155;
+  --border-strong-dark: #314158;
 
-  --text-primary-light: #0f172a;
+  --text-primary-light: #0b1220;
   --text-primary-dark: #f8fafc;
 
-  --text-secondary-light: #475569;
+  --text-secondary-light: #334155;
   --text-secondary-dark: #cbd5e1;
 
-  --text-muted-light: #64748b;
+  --text-muted-light: #475569;
   --text-muted-dark: #94a3b8;
 
   --accent-light: #1d4ed8;
@@ -41,31 +41,19 @@
   --accent-hover-dark: #7dd3fc;
 
   --accent-contrast-light: #ffffff;
-  --accent-contrast-dark: #082f49;
+  --accent-contrast-dark: #06253a;
 
   --accent-soft-light: rgba(29, 78, 216, 0.08);
-  --accent-soft-dark: rgba(56, 189, 248, 0.12);
+  --accent-soft-dark: rgba(56, 189, 248, 0.14);
 
-  --accent-border-light: rgba(29, 78, 216, 0.22);
-  --accent-border-dark: rgba(56, 189, 248, 0.28);
+  --status-active-light: #0f766e;
+  --status-active-dark: #2dd4bf;
 
-  --teal-light: #0f766e;
-  --teal-dark: #2dd4bf;
+  --hero-wash-light: radial-gradient(70% 55% at 85% 12%, rgba(29, 78, 216, 0.09), transparent 70%);
+  --hero-wash-dark: radial-gradient(70% 55% at 85% 12%, rgba(56, 189, 248, 0.13), transparent 70%);
 
-  --teal-soft-light: rgba(15, 118, 110, 0.09);
-  --teal-soft-dark: rgba(45, 212, 191, 0.12);
-
-  --amber-light: #b45309;
-  --amber-dark: #fbbf24;
-
-  --amber-soft-light: rgba(180, 83, 9, 0.1);
-  --amber-soft-dark: rgba(251, 191, 36, 0.12);
-
-  --shadow-card-light: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
-  --shadow-card-dark: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 28px -12px rgba(0, 0, 0, 0.55);
-
-  --grid-dot-light: rgba(15, 23, 42, 0.06);
-  --grid-dot-dark: rgba(148, 163, 184, 0.08);
+  --shadow-portrait-light: 0 24px 48px -20px rgba(11, 18, 32, 0.18);
+  --shadow-portrait-dark: 0 28px 56px -20px rgba(0, 0, 0, 0.65);
 
   /* Semantic tokens resolved automatically by light-dark() */
   --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
@@ -84,20 +72,17 @@
   --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
   --accent-contrast: light-dark(var(--accent-contrast-light), var(--accent-contrast-dark));
   --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
-  --accent-border: light-dark(var(--accent-border-light), var(--accent-border-dark));
+  --status-active: light-dark(var(--status-active-light), var(--status-active-dark));
+  --shadow-portrait: light-dark(var(--shadow-portrait-light), var(--shadow-portrait-dark));
 
-  --teal: light-dark(var(--teal-light), var(--teal-dark));
-  --teal-soft: light-dark(var(--teal-soft-light), var(--teal-soft-dark));
+  /* Strict 3-size body scale below the hero */
+  --text-heading: clamp(1.75rem, 3vw, 2.25rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
 
-  --amber: light-dark(var(--amber-light), var(--amber-dark));
-  --amber-soft: light-dark(var(--amber-soft-light), var(--amber-soft-dark));
-
-  --shadow-card: light-dark(var(--shadow-card-light), var(--shadow-card-dark));
-  --grid-dot: light-dark(var(--grid-dot-light), var(--grid-dot-dark));
-
-  /* Browser native UI theming */
+  /* Native browser UI theming */
   accent-color: var(--accent);
-  --scrollbar-track: light-dark(#f1f5f9, #0f172a);
+  --scrollbar-track: light-dark(#f1f5f9, #0b1220);
   --scrollbar-thumb: light-dark(#94a3b8, #334155);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
@@ -126,7 +111,7 @@
   }
 }
 
-/* Base typography & layout */
+/* Base typography & layout (2 font families: Plus Jakarta Sans + Inter) */
 html {
   scroll-behavior: smooth;
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -134,58 +119,116 @@ html {
   color: var(--text-primary);
 }
 
-h1, h2, h3, h4, .font-display {
-  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+section[id] {
+  scroll-margin-top: 5rem;
 }
 
-.font-mono-code {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+h1, h2, h3, .font-display {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
 }
 
 body {
   background-color: var(--bg-page);
   color: var(--text-primary);
+  font-size: var(--text-body);
+  line-height: 1.65;
   min-height: 100dvh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle architectural dot grid on hero */
-.hero-grid {
-  background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
-  background-size: 24px 24px;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Semantic utility classes bound to light-dark() tokens */
-.surface-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
+/* Top hero surface wash bleeding to y = 0 */
+.page-hero-surface {
+  background-image: var(--hero-wash-light);
 }
 
-.surface-card-hover {
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 220ms ease,
-              box-shadow 220ms ease;
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .page-hero-surface {
+    background-image: var(--hero-wash-dark);
+  }
 }
 
-.surface-card-hover:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent-border);
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .page-hero-surface {
+  background-image: var(--hero-wash-dark);
 }
 
-.surface-subtle {
-  background-color: var(--bg-surface-subtle);
-  border: 1px solid var(--border-subtle);
+/* Header: borderless at y = 0, clean separation once scrolled */
+.site-header {
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              backdrop-filter 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.nav-glass {
+.site-header.is-scrolled {
   background-color: var(--bg-nav);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom-color: var(--border-subtle);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 
+/* Hero display typography */
+.hero-title {
+  font-size: clamp(2.45rem, 6vw, 4.75rem);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+}
+
+/* Section headings & body scale */
+.section-heading {
+  font-size: var(--text-heading);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.body-copy {
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.meta-copy {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Portrait framing without nested card cages */
+.portrait-frame {
+  box-shadow: var(--shadow-portrait);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Surfaces & hairline dividers */
+.surface-band {
+  background-color: var(--bg-surface-subtle);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.project-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.hairline-divider {
+  border-color: var(--border-subtle);
+}
+
+/* Text & semantic colors */
 .text-ink {
   color: var(--text-primary);
 }
@@ -202,28 +245,16 @@ body {
   color: var(--accent);
 }
 
-.bg-accent-soft {
-  background-color: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  color: var(--accent);
+.text-status-active {
+  color: var(--status-active);
 }
 
-.badge-teal {
-  background-color: var(--teal-soft);
-  color: var(--teal);
-  border: 1px solid color-mix(in srgb, var(--teal) 26%, transparent);
-}
-
-.badge-amber {
-  background-color: var(--amber-soft);
-  color: var(--amber);
-  border: 1px solid color-mix(in srgb, var(--amber) 28%, transparent);
-}
-
+/* Interactive controls */
 .btn-primary {
   background-color: var(--accent);
   color: var(--accent-contrast);
-  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .btn-primary:hover {
@@ -231,54 +262,65 @@ body {
   transform: translateY(-1px);
 }
 
-.btn-secondary {
-  background-color: var(--bg-surface);
+.icon-control {
+  background-color: transparent;
   color: var(--text-primary);
-  border: 1px solid var(--border-strong);
-  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
-}
-
-.btn-secondary:hover {
-  border-color: var(--accent);
-  background-color: var(--accent-soft);
-  transform: translateY(-1px);
-}
-
-.tech-pill {
-  background-color: var(--bg-surface-subtle);
-  color: var(--text-secondary);
   border: 1px solid var(--border-subtle);
-  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.tech-pill:hover {
-  border-color: var(--accent-border);
-  color: var(--accent);
-  background-color: var(--accent-soft);
-}
-
-.filter-tab {
-  color: var(--text-secondary);
-  border: 1px solid transparent;
-  transition: all 160ms ease;
-}
-
-.filter-tab:hover {
-  color: var(--text-primary);
+.icon-control:hover {
+  border-color: var(--border-strong);
   background-color: var(--bg-surface-subtle);
 }
 
-.filter-tab[aria-pressed="true"] {
+.nav-link {
+  color: var(--text-secondary);
+  transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+}
+
+.inline-link {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 4px;
+  transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              text-decoration-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inline-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* Connected segmented tab control for project filters */
+.segmented-control {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.segmented-tab {
+  color: var(--text-secondary);
+  transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.segmented-tab:hover {
+  color: var(--text-primary);
+}
+
+.segmented-tab[aria-selected="true"] {
   background-color: var(--accent);
   color: var(--accent-contrast);
-  border-color: var(--accent);
 }
 
 /* ==========================================================================
    Theme Toggle Icon Branching (CSS-driven, zero dependency on .dark class)
-   Shows the action icon for the *opposite* of the currently active theme:
-   - When currently LIGHT -> show moon icon ("Cambiar a tema oscuro")
-   - When currently DARK  -> show sun icon ("Cambiar a tema claro")
    ========================================================================== */
 .theme-toggle .theme-option-light {
   display: none;
@@ -288,7 +330,6 @@ body {
   display: inline-flex;
 }
 
-/* System is dark and not explicitly forced to light */
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .theme-option-dark {
     display: none;
@@ -298,7 +339,6 @@ body {
   }
 }
 
-/* Explicitly forced to dark */
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .theme-option-dark {
   display: none;
 }
@@ -307,12 +347,12 @@ body {
   display: inline-flex;
 }
 
-/* Subtle reveal animation */
+/* Subtle content reveal (never hides above-the-fold hero) */
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(14px);
+  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
@@ -329,9 +369,8 @@ body {
     transform: none;
     transition: none;
   }
-  .surface-card-hover:hover,
-  .btn-primary:hover,
-  .btn-secondary:hover {
+  .project-card:hover,
+  .btn-primary:hover {
     transform: none;
   }
 }
@@ -342,7 +381,6 @@ body {
   outline-offset: 2px;
 }
 
-/* Selection styling */
 ::selection {
   background-color: var(--accent-soft);
   color: var(--accent);

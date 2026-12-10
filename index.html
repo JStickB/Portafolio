@@ -10,54 +10,45 @@
     } catch (e) {}
   </script>
 
-  <title>Jonathan Barreto — Analista Programador .NET & Desarrollador Full Stack</title>
+  <title>Jonathan Barreto | Analista Programador .NET y Desarrollador Full Stack</title>
   <meta name="description" content="Portafolio profesional de Segundo Jonathan Stick Barreto Farfan, Analista Programador .NET y Desarrollador Full Stack especializado en .NET 8, C#, SQL Server, Angular y NestJS.">
 
-  <!-- Fonts -->
+  <!-- 2 font families only: Plus Jakarta Sans (display) + Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Custom semantic theme tokens & styles -->
+  <!-- Semantic light-dark() design system -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Skip link for keyboard accessibility -->
   <a href="#inicio" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 btn-primary px-4 py-2 rounded-lg text-sm font-semibold">
     Ir al contenido principal
   </a>
 
   <!-- ===================================================================== -->
-  <!-- HEADER / NAVIGATION                                                   -->
+  <!-- HEADER / NAVIGATION (Fixed, borderless at y = 0, separates on scroll) -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 nav-glass">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#inicio" class="flex items-center gap-2.5 group">
-        <span class="w-9 h-9 rounded-xl btn-primary inline-flex items-center justify-center font-display font-extrabold text-sm tracking-tight shadow-sm">
-          JB
-        </span>
-        <div class="leading-tight">
-          <span class="block font-display font-bold text-ink text-sm sm:text-base tracking-tight">Jonathan Barreto</span>
-          <span class="block text-[11px] text-muted font-medium">.NET &amp; Full Stack</span>
-        </div>
+  <header id="site-header" class="fixed top-0 inset-x-0 z-40 site-header">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#inicio" class="font-display font-extrabold text-lg sm:text-xl text-ink tracking-tight shrink-0">
+        Jonathan Barreto
       </a>
 
-      <!-- Desktop nav -->
-      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1">
-        <a href="#inicio" class="px-3.5 py-2 rounded-lg text-sm font-medium text-body hover:text-ink hover:bg-[var(--bg-surface-subtle)] transition-colors">Inicio</a>
-        <a href="#habilidades" class="px-3.5 py-2 rounded-lg text-sm font-medium text-body hover:text-ink hover:bg-[var(--bg-surface-subtle)] transition-colors">Habilidades</a>
-        <a href="#proyectos" class="px-3.5 py-2 rounded-lg text-sm font-medium text-body hover:text-ink hover:bg-[var(--bg-surface-subtle)] transition-colors">Proyectos</a>
-        <a href="#experiencia" class="px-3.5 py-2 rounded-lg text-sm font-medium text-body hover:text-ink hover:bg-[var(--bg-surface-subtle)] transition-colors">Experiencia</a>
-        <a href="#contacto" class="px-3.5 py-2 rounded-lg text-sm font-medium text-body hover:text-ink hover:bg-[var(--bg-surface-subtle)] transition-colors">Contacto</a>
+      <!-- Single-line desktop navigation -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-7">
+        <a href="#habilidades" class="nav-link text-sm font-medium">Habilidades</a>
+        <a href="#proyectos" class="nav-link text-sm font-medium">Proyectos</a>
+        <a href="#experiencia" class="nav-link text-sm font-medium">Experiencia</a>
+        <a href="#contacto" class="nav-link text-sm font-medium">Contacto</a>
       </nav>
 
-      <!-- Actions -->
-      <div class="flex items-center gap-2">
-        <!-- Theme Toggle Button (both states in markup, CSS hides inactive option) -->
-        <button type="button" data-theme-toggle class="theme-toggle btn-secondary w-10 h-10 rounded-xl inline-flex items-center justify-center cursor-pointer" title="Cambiar tema claro/oscuro">
+      <!-- Theme toggle + mobile menu -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" data-theme-toggle class="theme-toggle icon-control w-11 h-11 sm:w-10 sm:h-10 rounded-xl inline-flex items-center justify-center cursor-pointer" title="Cambiar tema claro/oscuro">
           <span class="theme-option-dark items-center justify-center">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
@@ -73,12 +64,7 @@
           </span>
         </button>
 
-        <a href="#contacto" class="hidden sm:inline-flex btn-primary px-4 py-2 rounded-xl text-sm font-semibold">
-          Hablemos
-        </a>
-
-        <!-- Mobile hamburger -->
-        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden btn-secondary w-10 h-10 rounded-xl inline-flex items-center justify-center cursor-pointer">
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden icon-control w-11 h-11 rounded-xl inline-flex items-center justify-center cursor-pointer">
           <span class="sr-only">Abrir menú de navegación</span>
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"/>
@@ -90,236 +76,117 @@
     </div>
 
     <!-- Mobile Menu -->
-    <nav id="mobile-menu" aria-label="Navegación móvil" class="hidden md:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-4 space-y-1">
-      <a href="#inicio" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-[var(--bg-surface-subtle)]">Inicio</a>
-      <a href="#habilidades" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-[var(--bg-surface-subtle)]">Habilidades</a>
-      <a href="#proyectos" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-[var(--bg-surface-subtle)]">Proyectos</a>
-      <a href="#experiencia" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-[var(--bg-surface-subtle)]">Experiencia</a>
-      <a href="#contacto" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-[var(--bg-surface-subtle)]">Contacto</a>
+    <nav id="mobile-menu" aria-label="Navegación móvil" class="hidden md:hidden border-t hairline-divider bg-[var(--bg-surface)] px-5 py-4 space-y-1">
+      <a href="#habilidades" class="block px-3 py-3 rounded-lg text-base font-medium text-ink hover:bg-[var(--bg-surface-subtle)]">Habilidades</a>
+      <a href="#proyectos" class="block px-3 py-3 rounded-lg text-base font-medium text-ink hover:bg-[var(--bg-surface-subtle)]">Proyectos</a>
+      <a href="#experiencia" class="block px-3 py-3 rounded-lg text-base font-medium text-ink hover:bg-[var(--bg-surface-subtle)]">Experiencia</a>
+      <a href="#contacto" class="block px-3 py-3 rounded-lg text-base font-medium text-ink hover:bg-[var(--bg-surface-subtle)]">Contacto</a>
     </nav>
   </header>
 
-  <main>
+  <!-- Hero surface bleeds seamlessly from y = 0 behind borderless header -->
+  <div class="page-hero-surface">
     <!-- =================================================================== -->
-    <!-- HERO SECTION                                                        -->
+    <!-- HERO SECTION (Full-width monumental headline + asymmetric portrait) -->
     <!-- =================================================================== -->
-    <section id="inicio" class="relative hero-grid pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-[var(--border-subtle)]">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- Intro column -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-soft text-xs sm:text-sm font-semibold">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>Disponible para proyectos y oportunidades Full Stack</span>
-            </div>
+    <section id="inicio" class="pt-24 pb-16 sm:pt-32 sm:pb-24 border-b hairline-divider">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Full-width architectural display headline -->
+        <h1 class="hero-title font-extrabold text-ink max-w-5xl">
+          Analista Programador <span class="text-accent">.NET</span> y Desarrollador Full Stack.
+        </h1>
 
-            <div class="space-y-3">
-              <p class="text-sm sm:text-base font-medium text-muted">
-                Hola, soy <strong class="text-ink font-semibold">Segundo Jonathan Stick Barreto Farfan</strong>
-              </p>
-              <h1 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-[1.12]">
-                Analista Programador <span class="text-accent">.NET</span> &amp; Desarrollador Full Stack
-              </h1>
-            </div>
-
-            <p class="text-base sm:text-lg text-body leading-relaxed max-w-2xl">
-              Más de <strong>10 años de experiencia</strong> desarrollando, manteniendo y optimizando sistemas empresariales en el ecosistema <strong>.NET</strong> (C#, .NET 8, Web API, ASP.NET) y <strong>SQL Server</strong>, complementado con desarrollo web moderno en <strong>Angular</strong>, <strong>TypeScript</strong>, <strong>Tailwind CSS</strong> y <strong>NestJS</strong>.
+        <!-- Editorial row below headline: concise bio + 1 CTA + clean portrait -->
+        <div class="mt-8 sm:mt-12 grid md:grid-cols-12 gap-8 sm:gap-12 items-start">
+          <div class="md:col-span-7 space-y-6 md:pt-2">
+            <p class="body-copy max-w-[52ch]">
+              Soy <strong class="font-semibold text-ink">Segundo Jonathan Stick Barreto Farfan</strong>. Más de 10 años construyendo sistemas empresariales en .NET y SQL Server, junto a aplicaciones web en Angular y NestJS.
             </p>
 
-            <!-- CTAs -->
-            <div class="flex flex-wrap items-center gap-3.5 pt-2">
-              <a href="#proyectos" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm sm:text-base font-semibold shadow-sm">
+            <div class="flex flex-wrap items-center gap-6 pt-1">
+              <a href="#proyectos" class="btn-primary inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-semibold">
                 <span>Explorar proyectos</span>
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7"/>
                 </svg>
               </a>
-              <a href="#contacto" class="btn-secondary inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm sm:text-base font-semibold">
-                <span>Contactarme</span>
-              </a>
 
-              <!-- Social icon links -->
-              <div class="flex items-center gap-2 sm:ml-2">
-                <a href="https://github.com/JStickB" target="_blank" rel="noopener noreferrer" class="btn-secondary w-11 h-11 rounded-xl inline-flex items-center justify-center" aria-label="Perfil de GitHub">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                  </svg>
-                </a>
-                <a href="https://www.linkedin.com/in/jonathan-barreto-46092286" target="_blank" rel="noopener noreferrer" class="btn-secondary w-11 h-11 rounded-xl inline-flex items-center justify-center" aria-label="Perfil de LinkedIn">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-                  </svg>
-                </a>
+              <div class="flex items-center gap-5 text-sm font-medium">
+                <a href="https://github.com/JStickB" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub</a>
+                <a href="https://www.linkedin.com/in/jonathan-barreto-46092286" target="_blank" rel="noopener noreferrer" class="inline-link">LinkedIn</a>
+                <a href="#contacto" class="inline-link">Contacto</a>
               </div>
             </div>
 
-            <!-- Quick highlights -->
-            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[var(--border-subtle)] max-w-xl">
-              <div>
-                <p class="font-display text-2xl sm:text-3xl font-extrabold text-ink">+10</p>
-                <p class="text-xs sm:text-sm text-muted">Años de experiencia</p>
-              </div>
-              <div>
-                <p class="font-display text-2xl sm:text-3xl font-extrabold text-ink">.NET 8</p>
-                <p class="text-xs sm:text-sm text-muted">Backend &amp; Web API</p>
-              </div>
-              <div>
-                <p class="font-display text-2xl sm:text-3xl font-extrabold text-ink">Angular</p>
-                <p class="text-xs sm:text-sm text-muted">Frontend Moderno</p>
-              </div>
-            </div>
+            <p class="meta-copy pt-2">
+              San Borja, Lima, Perú · Disponible para proyectos y oportunidades Full Stack
+            </p>
           </div>
 
-          <!-- Profile Photo column -->
-          <div class="lg:col-span-5 flex justify-center lg:justify-end">
-            <div class="relative w-full max-w-sm">
-              <!-- Decorative accent backdrop -->
-              <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-blue-600/20 via-sky-400/15 to-teal-400/20 blur-xl" aria-hidden="true"></div>
-
-              <div class="relative surface-card rounded-[1.75rem] p-3">
-                <div class="relative aspect-[4/4.6] rounded-[1.25rem] overflow-hidden bg-slate-900 ring-1 ring-inset ring-black/10">
-                  <img
-                    src="assets/foto-perfil.jpg"
-                    alt="Foto de perfil de Jonathan Barreto"
-                    class="w-full h-full object-cover object-[center_22%]"
-                    width="480"
-                    height="640"
-                    fetchpriority="high"
-                  >
-                </div>
-
-                <!-- Floating location / stack pill -->
-                <div class="mt-3 px-3 py-2.5 rounded-xl surface-subtle flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-2 text-xs font-medium text-ink">
-                    <svg class="w-4 h-4 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-                      <circle cx="12" cy="10" r="3"/>
-                    </svg>
-                    <span>San Borja, Lima — Perú</span>
-                  </div>
-                  <span class="font-mono-code text-[11px] px-2 py-0.5 rounded-md bg-accent-soft font-medium">
-                    Full Stack
-                  </span>
-                </div>
+          <!-- Clean portrait without nested card cages or overlaid badges -->
+          <div class="md:col-span-5 flex md:justify-end">
+            <figure class="w-full max-w-[300px] sm:max-w-[330px]">
+              <div class="portrait-frame aspect-[4/4.6] rounded-2xl overflow-hidden bg-slate-900">
+                <img
+                  src="assets/foto-perfil.jpg"
+                  alt="Retrato de Jonathan Barreto"
+                  class="w-full h-full object-cover object-[center_22%]"
+                  width="480"
+                  height="640"
+                  fetchpriority="high"
+                >
               </div>
-            </div>
+            </figure>
           </div>
         </div>
       </div>
     </section>
+  </div>
 
+  <main>
     <!-- =================================================================== -->
     <!-- SKILLS & TECHNOLOGIES SECTION                                       -->
     <!-- =================================================================== -->
-    <section id="habilidades" class="py-20 sm:py-24">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="habilidades" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="max-w-2xl mb-12 reveal">
-          <p class="font-mono-code text-xs font-semibold uppercase tracking-wider text-accent">Stack Tecnológico</p>
-          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">
-            Conocimientos y tecnologías
-          </h2>
-          <p class="mt-3 text-body text-base leading-relaxed">
-            Experiencia sólida combinando arquitectura corporativa en Microsoft .NET y bases de datos relacionales con interfaces web modernas y escalables.
+          <h2 class="section-heading font-extrabold">Conocimientos y tecnologías</h2>
+          <p class="mt-3 body-copy max-w-[60ch]">
+            Stack consolidado en arquitectura empresarial Microsoft .NET y bases de datos relacionales, integrado con desarrollo frontend moderno.
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-6">
-          <!-- Backend -->
-          <div class="surface-card surface-card-hover rounded-2xl p-6 sm:p-7 reveal">
-            <div class="flex items-center gap-3.5 mb-5">
-              <div class="w-11 h-11 rounded-xl bg-accent-soft inline-flex items-center justify-center">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-ink">Backend &amp; Lenguajes</h3>
-                <p class="text-xs text-muted">APIs REST, servicios empresariales y sistemas corporativos</p>
-              </div>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">.NET 8</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">.NET Core</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">C#</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">VB.NET</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">Web API</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">ASP.NET MVC / Razor</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">ASP.NET Web Forms</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">Servicios SOAP</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">Node.js</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">NestJS</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">Java Android</span>
-            </div>
+        <div class="grid sm:grid-cols-2 gap-x-12 gap-y-10 reveal">
+          <div class="pt-6 border-t hairline-divider">
+            <h3 class="text-base font-bold text-ink">Backend y lenguajes</h3>
+            <p class="mt-2 meta-copy">APIs REST, servicios corporativos y sistemas a medida.</p>
+            <p class="mt-4 body-copy">
+              .NET 8 · .NET Core · C# · VB.NET · Web API · ASP.NET MVC y Razor · ASP.NET Web Forms · Servicios SOAP · Node.js · NestJS · Java Android
+            </p>
           </div>
 
-          <!-- Frontend -->
-          <div class="surface-card surface-card-hover rounded-2xl p-6 sm:p-7 reveal">
-            <div class="flex items-center gap-3.5 mb-5">
-              <div class="w-11 h-11 rounded-xl badge-teal inline-flex items-center justify-center">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10l-2 2 2 2M16 10l2 2-2 2M13 9l-2 6"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-ink">Frontend &amp; UI</h3>
-                <p class="text-xs text-muted">Interfaces responsivas, accesibles y componentes reutilizables</p>
-              </div>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">Angular</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">TypeScript</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">JavaScript</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">Tailwind CSS</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">Bootstrap</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">PrimeNG</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">DevExpress</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">jQuery</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">HTML5</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">CSS3</span>
-            </div>
+          <div class="pt-6 border-t hairline-divider">
+            <h3 class="text-base font-bold text-ink">Frontend y UI</h3>
+            <p class="mt-2 meta-copy">Interfaces responsivas, accesibles y componentes reutilizables.</p>
+            <p class="mt-4 body-copy">
+              Angular · TypeScript · JavaScript · Tailwind CSS · Bootstrap · PrimeNG · DevExpress · jQuery · HTML5 · CSS3
+            </p>
           </div>
 
-          <!-- Databases & Reporting -->
-          <div class="surface-card surface-card-hover rounded-2xl p-6 sm:p-7 reveal">
-            <div class="flex items-center gap-3.5 mb-5">
-              <div class="w-11 h-11 rounded-xl bg-accent-soft inline-flex items-center justify-center">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-ink">Bases de Datos &amp; Reportes</h3>
-                <p class="text-xs text-muted">Modelado relacional, consultas optimizadas y reportería corporativa</p>
-              </div>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">SQL Server</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">MySQL</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">Oracle (Básico)</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">SQL Server Reporting Services (SSRS)</span>
-            </div>
+          <div class="pt-6 border-t hairline-divider">
+            <h3 class="text-base font-bold text-ink">Bases de datos y reportes</h3>
+            <p class="mt-2 meta-copy">Modelado relacional, consultas optimizadas y reportería.</p>
+            <p class="mt-4 body-copy">
+              SQL Server · MySQL · Oracle (básico) · SQL Server Reporting Services (SSRS)
+            </p>
           </div>
 
-          <!-- Tools & Version Control -->
-          <div class="surface-card surface-card-hover rounded-2xl p-6 sm:p-7 reveal">
-            <div class="flex items-center gap-3.5 mb-5">
-              <div class="w-11 h-11 rounded-xl badge-amber inline-flex items-center justify-center">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-ink">Herramientas &amp; Control de Versiones</h3>
-                <p class="text-xs text-muted">Flujo de desarrollo, versionado y entornos empresariales</p>
-              </div>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">Git &amp; GitHub</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">Team Foundation Server (TFS)</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">Visual Studio</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">GitHub Pages</span>
-              <span class="tech-pill font-mono-code text-xs px-3 py-1.5 rounded-lg font-medium">Arquitectura Modular</span>
-            </div>
+          <div class="pt-6 border-t hairline-divider">
+            <h3 class="text-base font-bold text-ink">Herramientas y control de versiones</h3>
+            <p class="mt-2 meta-copy">Flujo de desarrollo, despliegue y trabajo colaborativo.</p>
+            <p class="mt-4 body-copy">
+              Git · GitHub · GitHub Pages · Team Foundation Server (TFS) · Visual Studio · Arquitectura modular
+            </p>
           </div>
         </div>
       </div>
@@ -328,148 +195,119 @@
     <!-- =================================================================== -->
     <!-- PROJECTS SECTION                                                    -->
     <!-- =================================================================== -->
-    <section id="proyectos" class="py-20 sm:py-24 border-y border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]/50">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="proyectos" class="py-16 sm:py-24 surface-band">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
           <div class="max-w-2xl">
-            <p class="font-mono-code text-xs font-semibold uppercase tracking-wider text-accent">Portafolio de Soluciones</p>
-            <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">
-              Proyectos realizados y en curso
-            </h2>
-            <p class="mt-3 text-body text-base leading-relaxed">
-              Sistemas web orientados a negocio construidos bajo la suite <strong>JSoftSystem</strong> con backend en .NET 8 / Web API / MySQL y frontend moderno en Angular.
+            <h2 class="section-heading font-extrabold">Proyectos</h2>
+            <p class="mt-3 body-copy max-w-[60ch]">
+              Soluciones web orientadas a negocio construidas bajo la suite JSoftSystem con backend en .NET 8, Web API y MySQL y frontend en Angular.
             </p>
           </div>
 
-          <!-- Filter buttons -->
-          <div class="inline-flex items-center gap-1.5 p-1 rounded-xl surface-card self-start md:self-auto" role="group" aria-label="Filtrar proyectos">
-            <button type="button" data-project-filter="all" aria-pressed="true" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer">
+          <!-- Connected segmented tab control -->
+          <div class="segmented-control inline-flex items-center p-1 rounded-xl self-start md:self-auto max-w-full overflow-x-auto" role="tablist" aria-label="Filtrar proyectos">
+            <button type="button" role="tab" data-project-filter="all" aria-selected="true" class="segmented-tab px-3 sm:px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap cursor-pointer">
               Todos (3)
             </button>
-            <button type="button" data-project-filter="available" aria-pressed="false" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer">
+            <button type="button" role="tab" data-project-filter="available" aria-selected="false" class="segmented-tab px-3 sm:px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap cursor-pointer">
               Disponibles (1)
             </button>
-            <button type="button" data-project-filter="upcoming" aria-pressed="false" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer">
+            <button type="button" role="tab" data-project-filter="upcoming" aria-selected="false" class="segmented-tab px-3 sm:px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap cursor-pointer">
               Próximamente (2)
             </button>
           </div>
         </div>
 
-        <!-- Dynamic Projects Grid -->
         <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
-          <!-- Populated from data/projects.js -->
+          <!-- Populated dynamically from data/projects.js -->
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- EXPERIENCE & EDUCATION SECTION                                      -->
+    <!-- EXPERIENCE, STUDIES & COURSES SECTION                               -->
     <!-- =================================================================== -->
-    <section id="experiencia" class="py-20 sm:py-24">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="experiencia" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="max-w-2xl mb-12 reveal">
-          <p class="font-mono-code text-xs font-semibold uppercase tracking-wider text-accent">Trayectoria Profesional</p>
-          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">
-            Experiencia destacada
-          </h2>
-          <p class="mt-3 text-body text-base leading-relaxed">
-            Participación continua en proyectos críticos para sectores de seguros, salud, educación, comercio y consultoría tecnológica.
+          <h2 class="section-heading font-extrabold">Experiencia y formación</h2>
+          <p class="mt-3 body-copy max-w-[60ch]">
+            Trayectoria continua en sistemas críticos para los sectores de seguros, salud, educación, comercio y consultoría tecnológica.
           </p>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-8 items-start">
-          <!-- Timeline -->
-          <div class="lg:col-span-8 space-y-5 reveal">
-            <article class="surface-card rounded-2xl p-6">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-base sm:text-lg font-bold text-ink">Analista Programador .NET — Howden</h3>
-                <span class="font-mono-code text-xs px-2.5 py-1 rounded-md bg-accent-soft font-medium">Ene. 2026 – Ago. 2026</span>
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <!-- Chronological experience list -->
+          <div class="lg:col-span-7 divide-y hairline-divider border-t hairline-divider reveal">
+            <article class="py-6">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h3 class="text-base font-bold text-ink">Analista Programador .NET, Howden</h3>
+                <span class="meta-copy tabular-nums shrink-0">Ene. 2026 - Ago. 2026</span>
               </div>
-              <p class="mt-2 text-sm text-body leading-relaxed">
-                Desarrollo y mantenimiento evolutivo y correctivo de los sistemas internos corporativos utilizando .NET (C# y VB), ASP.NET Web Forms, SQL Server, JavaScript, jQuery, Bootstrap y Git.
+              <p class="mt-2.5 body-copy">
+                Desarrollo y mantenimiento evolutivo y correctivo de sistemas internos corporativos con .NET (C# y VB), ASP.NET Web Forms, SQL Server, JavaScript, jQuery, Bootstrap y Git.
               </p>
             </article>
 
-            <article class="surface-card rounded-2xl p-6">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-base sm:text-lg font-bold text-ink">Analista Programador .NET — Métrica Andina</h3>
-                <span class="font-mono-code text-xs px-2.5 py-1 rounded-md surface-subtle text-muted">Jun. 2025 – Oct. 2025</span>
+            <article class="py-6">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h3 class="text-base font-bold text-ink">Analista Programador .NET, Métrica Andina</h3>
+                <span class="meta-copy tabular-nums shrink-0">Jun. 2025 - Oct. 2025</span>
               </div>
-              <p class="mt-2 text-sm text-body leading-relaxed">
-                Desarrollo y mantenimiento de sistemas empresariales para la <strong>Cámara de Comercio de Lima</strong> con .NET 8, C#, VB, Web API, ASP.NET Web Forms, SQL Server, DevExpress y Git.
+              <p class="mt-2.5 body-copy">
+                Desarrollo y mantenimiento de sistemas empresariales para la Cámara de Comercio de Lima con .NET 8, C#, VB, Web API, ASP.NET Web Forms, SQL Server, DevExpress y Git.
               </p>
             </article>
 
-            <article class="surface-card rounded-2xl p-6">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-base sm:text-lg font-bold text-ink">Analista Programador Angular — Empresa Textil</h3>
-                <span class="font-mono-code text-xs px-2.5 py-1 rounded-md surface-subtle text-muted">Ago. 2024 – Dic. 2024</span>
+            <article class="py-6">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h3 class="text-base font-bold text-ink">Analista Programador Angular, Empresa Textil</h3>
+                <span class="meta-copy tabular-nums shrink-0">Ago. 2024 - Dic. 2024</span>
               </div>
-              <p class="mt-2 text-sm text-body leading-relaxed">
-                Implementación de plataforma web de ventas online con frontend en <strong>Angular</strong>, TypeScript, Tailwind CSS y PrimeNG, y backend en <strong>NestJS</strong>, Node.js y MySQL.
+              <p class="mt-2.5 body-copy">
+                Plataforma web de ventas online implementada con frontend en Angular, TypeScript, Tailwind CSS y PrimeNG, y backend en NestJS, Node.js y MySQL.
               </p>
             </article>
 
-            <article class="surface-card rounded-2xl p-6">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-base sm:text-lg font-bold text-ink">Consultoría &amp; Sistemas Corporativos (.NET)</h3>
-                <span class="font-mono-code text-xs px-2.5 py-1 rounded-md surface-subtle text-muted">2012 – 2024</span>
+            <article class="py-6">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h3 class="text-base font-bold text-ink">Consultoría y sistemas corporativos .NET</h3>
+                <span class="meta-copy tabular-nums shrink-0">2012 - 2024</span>
               </div>
-              <p class="mt-2 text-sm text-body leading-relaxed">
-                Amplia experiencia en <strong>CSTI</strong> (Universidad del Pacífico), <strong>Inetum</strong> (Ricardo Palma), <strong>Golden Palace</strong>, <strong>Clínica San Felipe</strong> (Registro Clínico Electrónico en .NET Core, Web API y Angular), <strong>Chain Services TI</strong>, <strong>Tecnocom</strong> (Mapfre), <strong>BPM Services</strong> y <strong>Ofisis</strong>.
+              <p class="mt-2.5 body-copy">
+                Experiencia en CSTI (Universidad del Pacífico), Inetum (Ricardo Palma), Golden Palace, Clínica San Felipe (Registro Clínico Electrónico en .NET Core, Web API y Angular), Chain Services TI, Tecnocom (Mapfre), BPM Services y Ofisis.
               </p>
             </article>
           </div>
 
-          <!-- Education & Certifications cards -->
-          <aside class="lg:col-span-4 space-y-5 reveal">
+          <!-- Separated CV Education Blocks: Estudios + Cursos y certificaciones -->
+          <aside class="lg:col-span-5 space-y-10 reveal">
             <!-- Estudios -->
-            <div class="surface-card rounded-2xl p-6">
-              <h3 class="text-base font-bold text-ink flex items-center gap-2">
-                <svg class="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                </svg>
-                Estudios
-              </h3>
-              <ul class="mt-4 space-y-4">
-                <li class="border-l-2 border-[var(--accent)] pl-3.5">
-                  <p class="text-sm font-semibold text-ink">Computación e Informática</p>
-                  <p class="text-xs text-muted mt-0.5">IDAT • 2009 – 2011</p>
-                </li>
-              </ul>
+            <div class="pt-6 border-t hairline-divider">
+              <h3 class="text-base font-bold text-ink">Estudios</h3>
+              <div class="mt-4 pl-4 border-l-2 border-[var(--accent)]">
+                <p class="font-semibold text-ink">Computación e Informática</p>
+                <p class="meta-copy tabular-nums mt-0.5">IDAT · 2009 - 2011</p>
+              </div>
             </div>
 
             <!-- Cursos y certificaciones -->
-            <div class="surface-card rounded-2xl p-6">
-              <h3 class="text-base font-bold text-ink flex items-center gap-2">
-                <svg class="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
-                </svg>
-                Cursos y certificaciones
-              </h3>
-              <ul class="mt-4 space-y-4">
-                <li class="border-l-2 border-[var(--accent)] pl-3.5">
-                  <p class="text-sm font-semibold text-ink">Desarrollo de Aplicaciones Empresariales con Visual Studio</p>
-                  <p class="text-xs text-muted mt-0.5">Cibertec • 2026</p>
-                </li>
-              </ul>
+            <div class="pt-6 border-t hairline-divider">
+              <h3 class="text-base font-bold text-ink">Cursos y certificaciones</h3>
+              <div class="mt-4 pl-4 border-l-2 border-[var(--accent)]">
+                <p class="font-semibold text-ink">Desarrollo de Aplicaciones Empresariales con Visual Studio</p>
+                <p class="meta-copy tabular-nums mt-0.5">Cibertec · 2026</p>
+              </div>
             </div>
 
-            <div class="surface-card rounded-2xl p-6">
+            <!-- Enfoque de trabajo -->
+            <div class="pt-6 border-t hairline-divider">
               <h3 class="text-base font-bold text-ink">Enfoque de trabajo</h3>
-              <ul class="mt-3 space-y-2.5 text-sm text-body">
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"></span>
-                  <span>Código limpio, mantenible y orientado a resultados de negocio.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"></span>
-                  <span>Modernización progresiva de sistemas legacy hacia .NET 8 y Angular.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"></span>
-                  <span>Soporte técnico confiable y trabajo colaborativo en equipo.</span>
-                </li>
+              <ul class="mt-4 space-y-3 body-copy">
+                <li>Código limpio, mantenible y alineado a los objetivos del negocio.</li>
+                <li>Modernización progresiva de sistemas legacy hacia .NET 8 y Angular.</li>
+                <li>Soporte técnico confiable y colaboración directa con equipos de producto.</li>
               </ul>
             </div>
           </aside>
@@ -478,41 +316,35 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- CONTACT SECTION                                                     -->
+    <!-- CONTACT SECTION (Single primary CTA + quiet direct links)           -->
     <!-- =================================================================== -->
-    <section id="contacto" class="py-20 sm:py-24 border-t border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]/50">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="surface-card rounded-3xl p-8 sm:p-12 text-center reveal">
-          <p class="font-mono-code text-xs font-semibold uppercase tracking-wider text-accent">Contacto</p>
-          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">
+    <section id="contacto" class="py-16 sm:py-24 surface-band">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl reveal">
+          <h2 class="section-heading font-extrabold">
             ¿Tienes un proyecto o una oportunidad en mente?
           </h2>
-          <p class="mt-3 text-body text-base max-w-xl mx-auto leading-relaxed">
-            Estoy disponible para conversar sobre desarrollo de sistemas a medida, roles de Analista Programador .NET / Full Stack o consultoría técnica.
+          <p class="mt-3 body-copy">
+            Conversemos sobre desarrollo de sistemas a medida, roles de Analista Programador .NET y Full Stack o consultoría técnica.
           </p>
 
-          <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-            <a href="https://wa.me/51976262080" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-semibold">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          <div class="mt-8 flex flex-wrap items-center gap-6">
+            <a href="https://wa.me/51976262080" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-semibold">
+              <span>Escribir por WhatsApp</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M7 17L17 7M7 7h10v10"/>
               </svg>
-              <span>WhatsApp (+51 976 262 080)</span>
             </a>
 
-            <button id="copy-email-btn" type="button" data-email="jonathanb.programmer@gmail.com" class="btn-secondary inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-semibold cursor-pointer">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-              </svg>
+            <button id="copy-email-btn" type="button" data-email="jonathanb.programmer@gmail.com" class="inline-link text-sm font-medium cursor-pointer bg-transparent border-0 p-0">
               <span id="copy-email-label">jonathanb.programmer@gmail.com</span>
             </button>
+          </div>
 
-            <a href="https://www.linkedin.com/in/jonathan-barreto-46092286" target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-sm font-semibold">
-              <span>LinkedIn</span>
-            </a>
-
-            <a href="https://github.com/JStickB" target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-sm font-semibold">
-              <span>GitHub</span>
-            </a>
+          <div class="mt-6 flex flex-wrap items-center gap-6 meta-copy">
+            <span class="tabular-nums">Tel. +51 976 262 080</span>
+            <a href="https://www.linkedin.com/in/jonathan-barreto-46092286" target="_blank" rel="noopener noreferrer" class="inline-link">LinkedIn</a>
+            <a href="https://github.com/JStickB" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub</a>
           </div>
         </div>
       </div>
@@ -522,14 +354,13 @@
   <!-- ===================================================================== -->
   <!-- FOOTER                                                                -->
   <!-- ===================================================================== -->
-  <footer class="py-8 border-t border-[var(--border-subtle)]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted">
-      <p>&copy; <span id="current-year">2026</span> Segundo Jonathan Stick Barreto Farfan. Todos los derechos reservados.</p>
-      <p>Construido con HTML, Tailwind CSS &amp; JavaScript.</p>
+  <footer class="py-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 meta-copy">
+      <p>&copy; <span id="current-year" class="tabular-nums">2026</span> Segundo Jonathan Stick Barreto Farfan.</p>
+      <p>HTML, Tailwind CSS y JavaScript.</p>
     </div>
   </footer>
 
-  <!-- Scripts -->
   <script src="data/projects.js"></script>
   <script src="js/main.js"></script>
 </body>

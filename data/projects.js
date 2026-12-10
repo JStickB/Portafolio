@@ -6,12 +6,12 @@
 window.PORTFOLIO_PROJECTS = [
   {
     id: "jsoftsystem-venta",
-    title: "JSoftSystem — Sistema de Ventas",
-    category: "Comercio & Facturación",
+    title: "JSoftSystem: Sistema de ventas",
+    category: "Comercio y facturación",
     status: "in-progress",
     statusLabel: "En desarrollo",
     description:
-      "Sistema web integral para la gestión comercial, control de ventas, inventario y facturación. Construido con arquitectura modular (core / shared / features), autenticación segura y diseño multi-tema responsivo.",
+      "Sistema web para gestión comercial, ventas, inventario y facturación con arquitectura modular, autenticación y diseño responsivo.",
     technologies: [
       ".NET 8",
       "C#",
@@ -27,12 +27,12 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "jsoftsystem-veterinaria",
-    title: "JSoftSystem — Clínica & Veterinaria",
-    category: "Salud & Gestión Clínica",
+    title: "JSoftSystem: Clínica y veterinaria",
+    category: "Salud y gestión clínica",
     status: "upcoming",
     statusLabel: "Próximamente",
     description:
-      "Plataforma para la administración de clínicas veterinarias: registro clínico de mascotas, agenda de citas médicas, historial de vacunas y tratamientos, control de stock e integración de cobros.",
+      "Plataforma para clínicas veterinarias con historial clínico de mascotas, agenda de citas, control de vacunas, inventario y cobros.",
     technologies: [
       ".NET 8",
       "C#",
@@ -48,12 +48,12 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "jsoftsystem-hospedaje",
-    title: "JSoftSystem — Hospedaje & Reservas",
-    category: "Hotelería & Reservas",
+    title: "JSoftSystem: Hospedaje y reservas",
+    category: "Hotelería y reservas",
     status: "upcoming",
     statusLabel: "Próximamente",
     description:
-      "Sistema web para la gestión de hoteles y alojamientos: calendario de disponibilidad en tiempo real, reservas, check-in y check-out, administración de habitaciones, tarifas y reportes gerenciales.",
+      "Sistema web para administración hotelera con disponibilidad en tiempo real, reservas, check-in, control de habitaciones y reportes.",
     technologies: [
       ".NET 8",
       "C#",

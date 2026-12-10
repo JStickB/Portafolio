@@ -23,9 +23,7 @@
     return darkMediaQuery.matches ? "dark" : "light";
   }
 
-  // Two-state toggle following modern-web-guidance:
-  // Target is always the opposite of the currently rendered scheme.
-  // If target matches system preference, remove stored value so site follows OS again.
+  // Two-state toggle following modern-web-guidance
   function toggleTheme() {
     const stored = getStoredScheme();
     const system = getSystemScheme();
@@ -49,17 +47,28 @@
     }
   }
 
-  // Sync theme across tabs
   window.addEventListener("storage", (event) => {
     if (event.key === STORAGE_KEY) {
       applySchemeToMeta(getStoredScheme());
     }
   });
 
-  // Bind all theme toggle buttons (desktop + mobile)
   document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
     btn.addEventListener("click", toggleTheme);
   });
+
+  // ---------------------------------------------------------------------------
+  // Scrolled Header Separation
+  // ---------------------------------------------------------------------------
+  const siteHeader = document.getElementById("site-header");
+
+  function syncHeaderState() {
+    if (!siteHeader) return;
+    siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+  }
+
+  syncHeaderState();
+  window.addEventListener("scroll", syncHeaderState, { passive: true });
 
   // ---------------------------------------------------------------------------
   // Mobile Navigation
@@ -71,6 +80,11 @@
     if (!menuBtn || !mobileMenu) return;
     menuBtn.setAttribute("aria-expanded", String(open));
     mobileMenu.classList.toggle("hidden", !open);
+    if (open && siteHeader) {
+      siteHeader.classList.add("is-scrolled");
+    } else {
+      syncHeaderState();
+    }
   }
 
   if (menuBtn && mobileMenu) {
@@ -89,149 +103,142 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Project Preview Illustrations (lightweight inline SVGs)
+  // Project Preview Illustrations (clean domain-matched SVGs, zero overlaid pills)
   // ---------------------------------------------------------------------------
   function renderProjectPreview(type) {
     if (type === "sales") {
       return `
-        <svg viewBox="0 0 480 220" class="w-full h-full object-cover" aria-hidden="true">
+        <svg viewBox="0 0 480 240" class="w-full h-full object-cover" aria-hidden="true">
           <defs>
             <linearGradient id="salesBg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1d4ed8"/>
-              <stop offset="100%" stop-color="#0f172a"/>
+              <stop offset="0%" stop-color="#1e3a8a"/>
+              <stop offset="100%" stop-color="#0b1220"/>
             </linearGradient>
           </defs>
-          <rect width="480" height="220" fill="url(#salesBg)"/>
-          <circle cx="410" cy="40" r="95" fill="#38bdf8" fill-opacity="0.14"/>
-          <!-- Window frame -->
-          <rect x="28" y="24" width="424" height="172" rx="14" fill="#0f172a" fill-opacity="0.72" stroke="#38bdf8" stroke-opacity="0.32"/>
-          <circle cx="48" cy="42" r="4" fill="#f87171"/>
-          <circle cx="62" cy="42" r="4" fill="#fbbf24"/>
-          <circle cx="76" cy="42" r="4" fill="#34d399"/>
-          <rect x="100" y="37" width="120" height="10" rx="5" fill="#334155"/>
-          <!-- KPI cards -->
-          <rect x="46" y="64" width="118" height="44" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.22"/>
-          <rect x="56" y="74" width="46" height="7" rx="3.5" fill="#94a3b8"/>
-          <rect x="56" y="88" width="76" height="11" rx="4" fill="#38bdf8"/>
+          <rect width="480" height="240" fill="url(#salesBg)"/>
+          <circle cx="420" cy="40" r="95" fill="#38bdf8" fill-opacity="0.14"/>
+          <rect x="28" y="28" width="424" height="184" rx="12" fill="#0f172a" fill-opacity="0.78" stroke="#38bdf8" stroke-opacity="0.28"/>
+          <circle cx="48" cy="46" r="3.5" fill="#94a3b8" fill-opacity="0.6"/>
+          <circle cx="60" cy="46" r="3.5" fill="#94a3b8" fill-opacity="0.45"/>
+          <circle cx="72" cy="46" r="3.5" fill="#94a3b8" fill-opacity="0.3"/>
+          <rect x="96" y="42" width="112" height="8" rx="4" fill="#334155"/>
 
-          <rect x="178" y="64" width="118" height="44" rx="8" fill="#1e293b" stroke="#2dd4bf" stroke-opacity="0.22"/>
-          <rect x="188" y="74" width="52" height="7" rx="3.5" fill="#94a3b8"/>
-          <rect x="188" y="88" width="68" height="11" rx="4" fill="#2dd4bf"/>
+          <rect x="46" y="68" width="118" height="46" rx="8" fill="#1e293b"/>
+          <rect x="58" y="79" width="44" height="6" rx="3" fill="#94a3b8"/>
+          <rect x="58" y="93" width="76" height="10" rx="4" fill="#38bdf8"/>
 
-          <rect x="310" y="64" width="124" height="44" rx="8" fill="#1e293b" stroke="#60a5fa" stroke-opacity="0.22"/>
-          <rect x="320" y="74" width="58" height="7" rx="3.5" fill="#94a3b8"/>
-          <rect x="320" y="88" width="84" height="11" rx="4" fill="#f8fafc"/>
+          <rect x="178" y="68" width="118" height="46" rx="8" fill="#1e293b"/>
+          <rect x="190" y="79" width="52" height="6" rx="3" fill="#94a3b8"/>
+          <rect x="190" y="93" width="68" height="10" rx="4" fill="#2dd4bf"/>
 
-          <!-- Sales Bar Chart -->
-          <rect x="46" y="120" width="250" height="62" rx="8" fill="#1e293b" fill-opacity="0.75"/>
-          <rect x="64" y="152" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.5"/>
-          <rect x="94" y="142" width="20" height="30" rx="4" fill="#38bdf8" fill-opacity="0.7"/>
-          <rect x="124" y="148" width="20" height="24" rx="4" fill="#38bdf8" fill-opacity="0.6"/>
-          <rect x="154" y="132" width="20" height="40" rx="4" fill="#38bdf8"/>
-          <rect x="184" y="138" width="20" height="34" rx="4" fill="#2dd4bf" fill-opacity="0.85"/>
-          <rect x="214" y="128" width="20" height="44" rx="4" fill="#2dd4bf"/>
-          <rect x="244" y="136" width="20" height="36" rx="4" fill="#38bdf8" fill-opacity="0.9"/>
+          <rect x="310" y="68" width="124" height="46" rx="8" fill="#1e293b"/>
+          <rect x="322" y="79" width="58" height="6" rx="3" fill="#94a3b8"/>
+          <rect x="322" y="93" width="84" height="10" rx="4" fill="#f8fafc"/>
 
-          <!-- POS Ticket preview -->
-          <rect x="310" y="120" width="124" height="62" rx="8" fill="#1e293b" fill-opacity="0.75"/>
-          <rect x="322" y="132" width="68" height="7" rx="3.5" fill="#cbd5e1"/>
-          <rect x="322" y="146" width="96" height="6" rx="3" fill="#475569"/>
-          <rect x="322" y="158" width="82" height="6" rx="3" fill="#475569"/>
-          <rect x="384" y="168" width="38" height="8" rx="4" fill="#34d399"/>
+          <rect x="46" y="128" width="250" height="66" rx="8" fill="#1e293b" fill-opacity="0.75"/>
+          <rect x="64" y="160" width="20" height="22" rx="4" fill="#38bdf8" fill-opacity="0.45"/>
+          <rect x="94" y="150" width="20" height="32" rx="4" fill="#38bdf8" fill-opacity="0.65"/>
+          <rect x="124" y="156" width="20" height="26" rx="4" fill="#38bdf8" fill-opacity="0.55"/>
+          <rect x="154" y="140" width="20" height="42" rx="4" fill="#38bdf8"/>
+          <rect x="184" y="146" width="20" height="36" rx="4" fill="#2dd4bf" fill-opacity="0.85"/>
+          <rect x="214" y="136" width="20" height="46" rx="4" fill="#2dd4bf"/>
+          <rect x="244" y="144" width="20" height="38" rx="4" fill="#38bdf8" fill-opacity="0.9"/>
+
+          <rect x="310" y="128" width="124" height="66" rx="8" fill="#1e293b" fill-opacity="0.75"/>
+          <rect x="322" y="140" width="68" height="7" rx="3.5" fill="#cbd5e1"/>
+          <rect x="322" y="154" width="96" height="6" rx="3" fill="#475569"/>
+          <rect x="322" y="166" width="82" height="6" rx="3" fill="#475569"/>
+          <rect x="384" y="178" width="38" height="8" rx="4" fill="#2dd4bf"/>
         </svg>
       `;
     }
 
     if (type === "vet") {
       return `
-        <svg viewBox="0 0 480 220" class="w-full h-full object-cover" aria-hidden="true">
+        <svg viewBox="0 0 480 240" class="w-full h-full object-cover" aria-hidden="true">
           <defs>
             <linearGradient id="vetBg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#0f766e"/>
-              <stop offset="100%" stop-color="#0f172a"/>
+              <stop offset="0%" stop-color="#115e59"/>
+              <stop offset="100%" stop-color="#0b1220"/>
             </linearGradient>
           </defs>
-          <rect width="480" height="220" fill="url(#vetBg)"/>
-          <circle cx="80" cy="195" r="90" fill="#2dd4bf" fill-opacity="0.14"/>
-          <rect x="28" y="24" width="424" height="172" rx="14" fill="#0f172a" fill-opacity="0.72" stroke="#2dd4bf" stroke-opacity="0.32"/>
-          <circle cx="48" cy="42" r="4" fill="#f87171"/>
-          <circle cx="62" cy="42" r="4" fill="#fbbf24"/>
-          <circle cx="76" cy="42" r="4" fill="#34d399"/>
-          <rect x="100" y="37" width="140" height="10" rx="5" fill="#334155"/>
+          <rect width="480" height="240" fill="url(#vetBg)"/>
+          <circle cx="80" cy="210" r="90" fill="#2dd4bf" fill-opacity="0.14"/>
+          <rect x="28" y="28" width="424" height="184" rx="12" fill="#0f172a" fill-opacity="0.78" stroke="#2dd4bf" stroke-opacity="0.28"/>
+          <circle cx="48" cy="46" r="3.5" fill="#94a3b8" fill-opacity="0.6"/>
+          <circle cx="60" cy="46" r="3.5" fill="#94a3b8" fill-opacity="0.45"/>
+          <circle cx="72" cy="46" r="3.5" fill="#94a3b8" fill-opacity="0.3"/>
+          <rect x="96" y="42" width="132" height="8" rx="4" fill="#334155"/>
 
-          <!-- Medical cross badge -->
-          <rect x="48" y="64" width="110" height="114" rx="10" fill="#1e293b"/>
-          <circle cx="103" cy="104" r="22" fill="#2dd4bf" fill-opacity="0.16" stroke="#2dd4bf" stroke-opacity="0.5"/>
-          <rect x="99" y="92" width="8" height="24" rx="2" fill="#2dd4bf"/>
-          <rect x="91" y="100" width="24" height="8" rx="2" fill="#2dd4bf"/>
-          <rect x="66" y="138" width="74" height="8" rx="4" fill="#cbd5e1"/>
-          <rect x="76" y="152" width="54" height="6" rx="3" fill="#64748b"/>
+          <rect x="48" y="70" width="110" height="122" rx="10" fill="#1e293b"/>
+          <circle cx="103" cy="112" r="22" fill="#2dd4bf" fill-opacity="0.16" stroke="#2dd4bf" stroke-opacity="0.5"/>
+          <rect x="99" y="100" width="8" height="24" rx="2" fill="#2dd4bf"/>
+          <rect x="91" y="108" width="24" height="8" rx="2" fill="#2dd4bf"/>
+          <rect x="66" y="148" width="74" height="8" rx="4" fill="#cbd5e1"/>
+          <rect x="76" y="162" width="54" height="6" rx="3" fill="#64748b"/>
 
-          <!-- Patient appointments list -->
-          <rect x="174" y="64" width="258" height="32" rx="8" fill="#1e293b"/>
-          <circle cx="192" cy="80" r="7" fill="#2dd4bf"/>
-          <rect x="208" y="74" width="120" height="7" rx="3.5" fill="#e2e8f0"/>
-          <rect x="208" y="84" width="76" height="5" rx="2.5" fill="#64748b"/>
-          <rect x="366" y="73" width="52" height="14" rx="7" fill="#0f766e"/>
+          <rect x="174" y="70" width="258" height="34" rx="8" fill="#1e293b"/>
+          <circle cx="192" cy="87" r="7" fill="#2dd4bf"/>
+          <rect x="208" y="80" width="120" height="7" rx="3.5" fill="#e2e8f0"/>
+          <rect x="208" y="91" width="76" height="5" rx="2.5" fill="#64748b"/>
+          <rect x="366" y="80" width="52" height="14" rx="7" fill="#0f766e"/>
 
-          <rect x="174" y="105" width="258" height="32" rx="8" fill="#1e293b"/>
-          <circle cx="192" cy="121" r="7" fill="#38bdf8"/>
-          <rect x="208" y="115" width="136" height="7" rx="3.5" fill="#e2e8f0"/>
-          <rect x="208" y="125" width="88" height="5" rx="2.5" fill="#64748b"/>
-          <rect x="366" y="114" width="52" height="14" rx="7" fill="#1d4ed8"/>
+          <rect x="174" y="114" width="258" height="34" rx="8" fill="#1e293b"/>
+          <circle cx="192" cy="131" r="7" fill="#38bdf8"/>
+          <rect x="208" y="124" width="136" height="7" rx="3.5" fill="#e2e8f0"/>
+          <rect x="208" y="135" width="88" height="5" rx="2.5" fill="#64748b"/>
+          <rect x="366" y="124" width="52" height="14" rx="7" fill="#1d4ed8"/>
 
-          <rect x="174" y="146" width="258" height="32" rx="8" fill="#1e293b"/>
-          <circle cx="192" cy="162" r="7" fill="#fbbf24"/>
-          <rect x="208" y="156" width="110" height="7" rx="3.5" fill="#e2e8f0"/>
-          <rect x="208" y="166" width="64" height="5" rx="2.5" fill="#64748b"/>
-          <rect x="366" y="155" width="52" height="14" rx="7" fill="#334155"/>
+          <rect x="174" y="158" width="258" height="34" rx="8" fill="#1e293b"/>
+          <circle cx="192" cy="175" r="7" fill="#94a3b8"/>
+          <rect x="208" y="168" width="110" height="7" rx="3.5" fill="#e2e8f0"/>
+          <rect x="208" y="179" width="64" height="5" rx="2.5" fill="#64748b"/>
+          <rect x="366" y="168" width="52" height="14" rx="7" fill="#334155"/>
         </svg>
       `;
     }
 
     return `
-      <svg viewBox="0 0 480 220" class="w-full h-full object-cover" aria-hidden="true">
+      <svg viewBox="0 0 480 240" class="w-full h-full object-cover" aria-hidden="true">
         <defs>
           <linearGradient id="hotelBg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#312e81"/>
-            <stop offset="100%" stop-color="#0f172a"/>
+            <stop offset="0%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#0b1220"/>
           </linearGradient>
         </defs>
-        <rect width="480" height="220" fill="url(#hotelBg)"/>
-        <circle cx="420" cy="180" r="95" fill="#818cf8" fill-opacity="0.16"/>
-        <rect x="28" y="24" width="424" height="172" rx="14" fill="#0f172a" fill-opacity="0.74" stroke="#818cf8" stroke-opacity="0.34"/>
-        <circle cx="48" cy="42" r="4" fill="#f87171"/>
-        <circle cx="62" cy="42" r="4" fill="#fbbf24"/>
-        <circle cx="76" cy="42" r="4" fill="#34d399"/>
-        <rect x="100" y="37" width="132" height="10" rx="5" fill="#334155"/>
+        <rect width="480" height="240" fill="url(#hotelBg)"/>
+        <circle cx="420" cy="195" r="95" fill="#60a5fa" fill-opacity="0.14"/>
+        <rect x="28" y="28" width="424" height="184" rx="12" fill="#0f172a" fill-opacity="0.78" stroke="#60a5fa" stroke-opacity="0.28"/>
+        <circle cx="48" cy="46" r="3.5" fill="#94a3b8" fill-opacity="0.6"/>
+        <circle cx="60" cy="46" r="3.5" fill="#94a3b8" fill-opacity="0.45"/>
+        <circle cx="72" cy="46" r="3.5" fill="#94a3b8" fill-opacity="0.3"/>
+        <rect x="96" y="42" width="132" height="8" rx="4" fill="#334155"/>
 
-        <!-- Room availability calendar grid -->
-        <rect x="46" y="64" width="388" height="114" rx="10" fill="#1e293b" fill-opacity="0.8"/>
-        <!-- Row 1 -->
-        <rect x="60" y="78" width="64" height="16" rx="4" fill="#334155"/>
-        <rect x="136" y="78" width="138" height="16" rx="8" fill="#38bdf8"/>
-        <rect x="286" y="78" width="132" height="16" rx="8" fill="#334155"/>
-        <!-- Row 2 -->
-        <rect x="60" y="104" width="64" height="16" rx="4" fill="#334155"/>
-        <rect x="136" y="104" width="76" height="16" rx="8" fill="#334155"/>
-        <rect x="224" y="104" width="166" height="16" rx="8" fill="#2dd4bf"/>
-        <!-- Row 3 -->
-        <rect x="60" y="130" width="64" height="16" rx="4" fill="#334155"/>
-        <rect x="136" y="130" width="194" height="16" rx="8" fill="#818cf8"/>
-        <rect x="342" y="130" width="76" height="16" rx="8" fill="#334155"/>
-        <!-- Row 4 -->
-        <rect x="60" y="156" width="64" height="10" rx="4" fill="#475569"/>
-        <rect x="136" y="156" width="110" height="10" rx="5" fill="#fbbf24" fill-opacity="0.85"/>
-        <rect x="258" y="156" width="160" height="10" rx="5" fill="#334155"/>
+        <rect x="46" y="70" width="388" height="122" rx="10" fill="#1e293b" fill-opacity="0.82"/>
+        <rect x="60" y="84" width="64" height="16" rx="4" fill="#334155"/>
+        <rect x="136" y="84" width="138" height="16" rx="8" fill="#38bdf8"/>
+        <rect x="286" y="84" width="132" height="16" rx="8" fill="#334155"/>
+
+        <rect x="60" y="112" width="64" height="16" rx="4" fill="#334155"/>
+        <rect x="136" y="112" width="76" height="16" rx="8" fill="#334155"/>
+        <rect x="224" y="112" width="166" height="16" rx="8" fill="#2dd4bf"/>
+
+        <rect x="60" y="140" width="64" height="16" rx="4" fill="#334155"/>
+        <rect x="136" y="140" width="194" height="16" rx="8" fill="#60a5fa"/>
+        <rect x="342" y="140" width="76" height="16" rx="8" fill="#334155"/>
+
+        <rect x="60" y="168" width="64" height="10" rx="4" fill="#475569"/>
+        <rect x="136" y="168" width="110" height="10" rx="5" fill="#94a3b8"/>
+        <rect x="258" y="168" width="160" height="10" rx="5" fill="#334155"/>
       </svg>
     `;
   }
 
   // ---------------------------------------------------------------------------
-  // Render Projects Grid + Filter
+  // Render Projects Grid + Segmented Tab Filter
   // ---------------------------------------------------------------------------
   const projectsGrid = document.getElementById("projects-grid");
-  const filterButtons = document.querySelectorAll("[data-project-filter]");
+  const filterTabs = document.querySelectorAll("[data-project-filter]");
   const projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
 
   function renderProjects(filter = "all") {
@@ -246,36 +253,21 @@
     projectsGrid.innerHTML = filtered
       .map((project) => {
         const isUpcoming = project.status === "upcoming";
-        const badgeClass = isUpcoming
-          ? "bg-slate-950/80 text-amber-300 border border-amber-400/35"
-          : "bg-slate-950/80 text-teal-300 border border-teal-400/35";
-        const dotClass = isUpcoming ? "bg-amber-400" : "bg-teal-400 animate-pulse";
-
-        const techHtml = project.technologies
-          .map(
-            (tech) =>
-              `<span class="tech-pill font-mono-code text-xs px-2.5 py-1 rounded-md">${tech}</span>`
-          )
-          .join("");
+        const statusColorClass = isUpcoming ? "text-muted" : "text-status-active font-semibold";
+        const techList = project.technologies.join(" · ");
 
         const actionsHtml = isUpcoming
           ? `
-            <div class="pt-4 mt-auto border-t border-[var(--border-subtle)] flex items-center justify-between gap-3">
-              <span class="inline-flex items-center gap-2 text-xs font-medium text-muted">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
-                </svg>
-                En planificación y arquitectura
-              </span>
-              <span class="text-xs font-mono-code text-muted px-2.5 py-1 rounded-md surface-subtle">Próximamente</span>
+            <div class="pt-5 mt-auto border-t hairline-divider">
+              <p class="meta-copy">En planificación y arquitectura</p>
             </div>
           `
           : `
-            <div class="pt-4 mt-auto border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-3">
+            <div class="pt-5 mt-auto border-t hairline-divider flex flex-wrap items-center justify-between gap-4">
               ${
                 project.demoUrl
                   ? `<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer"
-                        class="btn-primary flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold">
+                        class="btn-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold">
                        <span>Ver proyecto</span>
                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                          <path d="M7 17L17 7M7 7h10v10"/>
@@ -286,12 +278,8 @@
               ${
                 project.repoUrl
                   ? `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer"
-                        class="btn-secondary inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold"
-                        aria-label="Ver repositorio de ${project.title} en GitHub">
-                       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                         <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                       </svg>
-                       <span>Código</span>
+                        class="inline-link text-sm font-medium">
+                       Código en GitHub
                      </a>`
                   : ""
               }
@@ -299,31 +287,23 @@
           `;
 
         return `
-          <article class="surface-card surface-card-hover rounded-2xl overflow-hidden flex flex-col">
-            <div class="relative h-48 overflow-hidden border-b border-[var(--border-subtle)]">
+          <article class="project-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="aspect-[2/1] overflow-hidden border-b hairline-divider">
               ${renderProjectPreview(project.previewType)}
-              <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
-                <span class="${badgeClass} inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-md">
-                  <span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>
-                  ${project.statusLabel}
-                </span>
-              </div>
-              <div class="absolute bottom-3 left-3.5">
-                <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-950/70 text-slate-200 backdrop-blur-sm">
-                  ${project.category}
-                </span>
-              </div>
             </div>
 
             <div class="p-6 flex flex-col flex-1 gap-4">
-              <div>
-                <h3 class="text-lg font-bold text-ink tracking-tight">${project.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-body">${project.description}</p>
+              <div class="space-y-2">
+                <p class="meta-copy">
+                  <span>${project.category}</span>
+                  <span aria-hidden="true"> · </span>
+                  <span class="${statusColorClass}">${project.statusLabel}</span>
+                </p>
+                <h3 class="text-base font-bold text-ink tracking-tight">${project.title}</h3>
+                <p class="body-copy">${project.description}</p>
               </div>
 
-              <div class="flex flex-wrap gap-1.5" aria-label="Tecnologías usadas">
-                ${techHtml}
-              </div>
+              <p class="meta-copy" aria-label="Tecnologías usadas">${techList}</p>
 
               ${actionsHtml}
             </div>
@@ -333,11 +313,11 @@
       .join("");
   }
 
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      filterButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
-      button.setAttribute("aria-pressed", "true");
-      renderProjects(button.dataset.projectFilter);
+  filterTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      filterTabs.forEach((t) => t.setAttribute("aria-selected", "false"));
+      tab.setAttribute("aria-selected", "true");
+      renderProjects(tab.dataset.projectFilter);
     });
   });
 
@@ -355,7 +335,7 @@
       try {
         await navigator.clipboard.writeText(email);
         const original = copyEmailLabel.textContent;
-        copyEmailLabel.textContent = "¡Correo copiado!";
+        copyEmailLabel.textContent = "Correo copiado al portapapeles";
         setTimeout(() => {
           copyEmailLabel.textContent = original;
         }, 2000);
@@ -379,14 +359,13 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
     );
     revealNodes.forEach((node) => observer.observe(node));
   } else {
     revealNodes.forEach((node) => node.classList.add("is-visible"));
   }
 
-  // Dynamic footer year
   const yearEl = document.getElementById("current-year");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());

@@ -13,7 +13,6 @@
   <rect width="400" height="460" fill="url(#bgGrad)"/>
   <rect width="400" height="460" fill="url(#glow)"/>
 
-  <!-- Líneas sutiles de cuadrícula arquitectónica -->
   <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
     <line x1="0" y1="92" x2="400" y2="92"/>
     <line x1="0" y1="184" x2="400" y2="184"/>
@@ -24,14 +23,11 @@
     <line x1="300" y1="0" x2="300" y2="460"/>
   </g>
 
-  <!-- Silueta estilizada de avatar -->
   <circle cx="200" cy="172" r="56" fill="#e2e8f0" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
   <path d="M98 378 C108 292 146 254 200 254 C254 254 292 292 302 378" fill="#e2e8f0" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2"/>
 
-  <!-- Monograma -->
   <text x="200" y="188" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="44" font-weight="700" letter-spacing="2">JB</text>
 
-  <!-- Etiqueta informativa -->
   <rect x="86" y="394" width="228" height="34" rx="17" fill="#0f172a" fill-opacity="0.72" stroke="#38bdf8" stroke-opacity="0.35"/>
   <text x="200" y="416" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" font-weight="500">Espacio para tu foto profesional</text>
 </svg>

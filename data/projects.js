@@ -1,8 +1,4 @@
-/**
- * Catálogo de proyectos del portafolio.
- * Para publicar un proyecto próximo (ej. Veterinaria o Hospedaje),
- * cambia `status` a "live" o "in-progress" y agrega `demoUrl` y `repoUrl`.
- */
+// Lista de proyectos. Para publicar uno nuevo, cambiar status y agregar demoUrl y repoUrl.
 window.PORTFOLIO_PROJECTS = [
   {
     id: "jsoftsystem-venta",

@@ -23,7 +23,7 @@
     return darkMediaQuery.matches ? "dark" : "light";
   }
 
-  // Interruptor de dos estados siguiendo las buenas prácticas modernas
+  // Cambia entre claro y oscuro; si coincide con el sistema, limpiamos el valor guardado
   function toggleTheme() {
     const stored = getStoredScheme();
     const system = getSystemScheme();
@@ -34,14 +34,14 @@
       try {
         localStorage.removeItem(STORAGE_KEY);
       } catch {
-        // Si el almacenamiento está bloqueado, se aplica igual en la página actual
+        // Si localStorage está bloqueado, igual aplicamos el cambio en la vista actual
       }
       applySchemeToMeta(null);
     } else {
       try {
         localStorage.setItem(STORAGE_KEY, target);
       } catch {
-        // Si el almacenamiento está bloqueado, se aplica igual en la página actual
+        // Si localStorage está bloqueado, igual aplicamos el cambio en la vista actual
       }
       applySchemeToMeta(target);
     }
@@ -57,9 +57,7 @@
     btn.addEventListener("click", toggleTheme);
   });
 
-  // ---------------------------------------------------------------------------
-  // Separación del encabezado al hacer scroll
-  // ---------------------------------------------------------------------------
+  // Activa el fondo del header al bajar la página
   const siteHeader = document.getElementById("site-header");
 
   function syncHeaderState() {
@@ -70,9 +68,7 @@
   syncHeaderState();
   window.addEventListener("scroll", syncHeaderState, { passive: true });
 
-  // ---------------------------------------------------------------------------
-  // Navegación móvil
-  // ---------------------------------------------------------------------------
+  // Menú móvil
   const menuBtn = document.getElementById("mobile-menu-btn");
   const mobileMenu = document.getElementById("mobile-menu");
 
@@ -102,9 +98,7 @@
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // Ilustraciones de vista previa para proyectos (SVG ligeros sin etiquetas encima)
-  // ---------------------------------------------------------------------------
+  // Vistas previas en SVG para cada tipo de proyecto
   function renderProjectPreview(type) {
     if (type === "sales") {
       return `
@@ -234,9 +228,7 @@
     `;
   }
 
-  // ---------------------------------------------------------------------------
-  // Renderizado de la grilla de proyectos y filtro por pestañas
-  // ---------------------------------------------------------------------------
+  // Renderizado y filtros de proyectos
   const projectsGrid = document.getElementById("projects-grid");
   const filterTabs = document.querySelectorAll("[data-project-filter]");
   const projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
@@ -327,9 +319,7 @@
 
   renderProjects("all");
 
-  // ---------------------------------------------------------------------------
-  // Copiado rápido de correo electrónico
-  // ---------------------------------------------------------------------------
+  // Copiar correo al portapapeles
   const copyEmailBtn = document.getElementById("copy-email-btn");
   const copyEmailLabel = document.getElementById("copy-email-label");
 
@@ -349,9 +339,7 @@
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // Animación de aparición al hacer scroll
-  // ---------------------------------------------------------------------------
+  // Animación suave de las secciones al aparecer en pantalla
   const revealNodes = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && revealNodes.length) {
     const observer = new IntersectionObserver(

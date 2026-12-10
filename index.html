@@ -13,7 +13,7 @@
   <title>Jonathan Barreto | Analista Programador .NET y Desarrollador Full Stack</title>
   <meta name="description" content="Portafolio profesional de Segundo Jonathan Stick Barreto Farfan, Analista Programador .NET y Desarrollador Full Stack especializado en .NET 8, C#, SQL Server, Angular y NestJS.">
 
-  <!-- 2 font families only: Plus Jakarta Sans (display) + Inter (body) -->
+  <!-- Solo 2 familias tipográficas: Plus Jakarta Sans (títulos) + Inter (cuerpo) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Semantic light-dark() design system -->
+  <!-- Sistema de diseño semántico con light-dark() -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -30,7 +30,7 @@
   </a>
 
   <!-- ===================================================================== -->
-  <!-- HEADER / NAVIGATION (Fixed, borderless at y = 0, separates on scroll) -->
+  <!-- ENCABEZADO / NAVEGACIÓN (Fijo, sin borde en y = 0, se separa al bajar)-->
   <!-- ===================================================================== -->
   <header id="site-header" class="fixed top-0 inset-x-0 z-40 site-header">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
@@ -43,7 +43,7 @@
         </span>
       </a>
 
-      <!-- Single-line desktop navigation -->
+      <!-- Navegación de escritorio en una sola línea -->
       <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-7">
         <a href="#habilidades" class="nav-link text-sm font-medium">Habilidades</a>
         <a href="#proyectos" class="nav-link text-sm font-medium">Proyectos</a>
@@ -51,7 +51,7 @@
         <a href="#contacto" class="nav-link text-sm font-medium">Contacto</a>
       </nav>
 
-      <!-- Theme toggle + mobile menu -->
+      <!-- Selector de tema + menú móvil -->
       <div class="flex items-center gap-2 shrink-0">
         <button type="button" data-theme-toggle class="theme-toggle icon-control w-11 h-11 sm:w-10 sm:h-10 rounded-xl inline-flex items-center justify-center cursor-pointer" title="Cambiar tema claro/oscuro">
           <span class="theme-option-dark items-center justify-center">
@@ -80,7 +80,7 @@
       </div>
     </div>
 
-    <!-- Mobile Menu -->
+    <!-- Menú móvil -->
     <nav id="mobile-menu" aria-label="Navegación móvil" class="hidden md:hidden border-t hairline-divider bg-[var(--bg-surface)] px-5 py-4 space-y-1">
       <a href="#habilidades" class="block px-3 py-3 rounded-lg text-base font-medium text-ink hover:bg-[var(--bg-surface-subtle)]">Habilidades</a>
       <a href="#proyectos" class="block px-3 py-3 rounded-lg text-base font-medium text-ink hover:bg-[var(--bg-surface-subtle)]">Proyectos</a>
@@ -89,19 +89,19 @@
     </nav>
   </header>
 
-  <!-- Hero surface bleeds seamlessly from y = 0 behind borderless header -->
+  <!-- El fondo del Hero se extiende desde y = 0 detrás del encabezado sin borde -->
   <div class="page-hero-surface">
     <!-- =================================================================== -->
-    <!-- HERO SECTION (Full-width monumental headline + studio portrait)     -->
+    <!-- SECCIÓN PRINCIPAL / HERO (Titular a ancho completo + retrato)       -->
     <!-- =================================================================== -->
     <section id="inicio" class="pt-24 pb-16 sm:pt-32 sm:pb-24 border-b hairline-divider">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <!-- Full-width architectural display headline -->
+        <!-- Titular principal de gran escala -->
         <h1 class="hero-title font-extrabold text-ink max-w-5xl">
           Analista Programador <span class="hero-accent-gradient">.NET</span> y Desarrollador Full Stack.
         </h1>
 
-        <!-- Editorial row below headline: concise bio + 1 CTA + GitHub/LinkedIn icons + portrait -->
+        <!-- Fila editorial debajo del titular: descripción + CTA + GitHub/LinkedIn + retrato -->
         <div class="mt-8 sm:mt-12 grid md:grid-cols-12 gap-8 sm:gap-12 items-start">
           <div class="md:col-span-7 space-y-6 md:pt-2">
             <p class="body-copy max-w-[52ch]">
@@ -138,7 +138,7 @@
             </p>
           </div>
 
-          <!-- Studio portrait centered on mobile, right-aligned on desktop -->
+          <!-- Retrato centrado en móvil, alineado a la derecha en escritorio -->
           <div class="md:col-span-5 flex justify-center md:justify-end">
             <figure class="relative w-full max-w-[300px] sm:max-w-[330px]">
               <div class="portrait-aura absolute -inset-2.5 rounded-[1.5rem] blur-xl opacity-75" aria-hidden="true"></div>
@@ -161,7 +161,7 @@
 
   <main>
     <!-- =================================================================== -->
-    <!-- SKILLS & TECHNOLOGIES SECTION (Color-accented executive cards)      -->
+    <!-- SECCIÓN DE CONOCIMIENTOS Y TECNOLOGÍAS (Tarjetas con acento de color) -->
     <!-- =================================================================== -->
     <section id="habilidades" class="py-16 sm:py-24">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -173,7 +173,7 @@
         </div>
 
         <div class="grid md:grid-cols-2 gap-6 reveal">
-          <!-- Backend (Cobalt Blue) -->
+          <!-- Backend (Azul cobalto) -->
           <article class="surface-card skill-card skill-card--blue rounded-2xl p-6 sm:p-7">
             <div class="flex items-center gap-3.5 mb-5">
               <div class="skill-icon w-11 h-11 rounded-xl inline-flex items-center justify-center shrink-0">
@@ -201,7 +201,7 @@
             </ul>
           </article>
 
-          <!-- Frontend (Deep Teal / Emerald) -->
+          <!-- Frontend (Verde azulado / Teal) -->
           <article class="surface-card skill-card skill-card--teal rounded-2xl p-6 sm:p-7">
             <div class="flex items-center gap-3.5 mb-5">
               <div class="skill-icon w-11 h-11 rounded-xl inline-flex items-center justify-center shrink-0">
@@ -228,7 +228,7 @@
             </ul>
           </article>
 
-          <!-- Databases (Royal Indigo) -->
+          <!-- Bases de datos (Índigo) -->
           <article class="surface-card skill-card skill-card--indigo rounded-2xl p-6 sm:p-7">
             <div class="flex items-center gap-3.5 mb-5">
               <div class="skill-icon w-11 h-11 rounded-xl inline-flex items-center justify-center shrink-0">
@@ -249,7 +249,7 @@
             </ul>
           </article>
 
-          <!-- Tools (Warm Amber) -->
+          <!-- Herramientas (Ámbar) -->
           <article class="surface-card skill-card skill-card--amber rounded-2xl p-6 sm:p-7">
             <div class="flex items-center gap-3.5 mb-5">
               <div class="skill-icon w-11 h-11 rounded-xl inline-flex items-center justify-center shrink-0">
@@ -276,7 +276,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- PROJECTS SECTION                                                    -->
+    <!-- SECCIÓN DE PROYECTOS                                                -->
     <!-- =================================================================== -->
     <section id="proyectos" class="py-16 sm:py-24 surface-band">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -288,7 +288,7 @@
             </p>
           </div>
 
-          <!-- Connected segmented tab control -->
+          <!-- Control segmentado de pestañas para filtrar proyectos -->
           <div class="segmented-control grid grid-cols-3 sm:inline-flex items-center p-1 rounded-xl w-full sm:w-auto" role="tablist" aria-label="Filtrar proyectos">
             <button type="button" role="tab" data-project-filter="all" aria-selected="true" class="segmented-tab px-2 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-center whitespace-nowrap cursor-pointer">
               Todos (3)
@@ -303,13 +303,13 @@
         </div>
 
         <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
-          <!-- Populated dynamically from data/projects.js -->
+          <!-- Se rellena dinámicamente desde data/projects.js -->
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- EXPERIENCE, STUDIES & COURSES SECTION                               -->
+    <!-- SECCIÓN DE EXPERIENCIA, ESTUDIOS Y CURSOS                           -->
     <!-- =================================================================== -->
     <section id="experiencia" class="py-16 sm:py-24">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -321,7 +321,7 @@
         </div>
 
         <div class="grid lg:grid-cols-12 gap-10 items-start">
-          <!-- Chronological experience list -->
+          <!-- Lista cronológica de experiencia -->
           <div class="lg:col-span-7 divide-y hairline-divider border-t hairline-divider reveal">
             <article class="py-6">
               <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
@@ -364,7 +364,7 @@
             </article>
           </div>
 
-          <!-- Separated CV Education Cards: Estudios + Cursos y certificaciones -->
+          <!-- Tarjetas separadas del CV: Estudios + Cursos y certificaciones -->
           <aside class="lg:col-span-5 space-y-5 reveal">
             <!-- Estudios -->
             <div class="edu-card rounded-2xl p-6">
@@ -413,7 +413,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- CONTACT SECTION (Polished banner with recognizable social icons)    -->
+    <!-- SECCIÓN DE CONTACTO (Banner con íconos de redes y copiado de correo)-->
     <!-- =================================================================== -->
     <section id="contacto" class="py-16 sm:py-24 surface-band">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -467,7 +467,7 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- FOOTER                                                                -->
+  <!-- PIE DE PÁGINA                                                         -->
   <!-- ===================================================================== -->
   <footer class="py-8">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 meta-copy">

@@ -23,7 +23,7 @@
     return darkMediaQuery.matches ? "dark" : "light";
   }
 
-  // Two-state toggle following modern-web-guidance
+  // Interruptor de dos estados siguiendo las buenas prácticas modernas
   function toggleTheme() {
     const stored = getStoredScheme();
     const system = getSystemScheme();
@@ -34,14 +34,14 @@
       try {
         localStorage.removeItem(STORAGE_KEY);
       } catch {
-        // Storage blocked: still apply to current page
+        // Si el almacenamiento está bloqueado, se aplica igual en la página actual
       }
       applySchemeToMeta(null);
     } else {
       try {
         localStorage.setItem(STORAGE_KEY, target);
       } catch {
-        // Storage blocked: still apply to current page
+        // Si el almacenamiento está bloqueado, se aplica igual en la página actual
       }
       applySchemeToMeta(target);
     }
@@ -58,7 +58,7 @@
   });
 
   // ---------------------------------------------------------------------------
-  // Scrolled Header Separation
+  // Separación del encabezado al hacer scroll
   // ---------------------------------------------------------------------------
   const siteHeader = document.getElementById("site-header");
 
@@ -71,7 +71,7 @@
   window.addEventListener("scroll", syncHeaderState, { passive: true });
 
   // ---------------------------------------------------------------------------
-  // Mobile Navigation
+  // Navegación móvil
   // ---------------------------------------------------------------------------
   const menuBtn = document.getElementById("mobile-menu-btn");
   const mobileMenu = document.getElementById("mobile-menu");
@@ -103,7 +103,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Project Preview Illustrations (clean domain-matched SVGs, zero overlaid pills)
+  // Ilustraciones de vista previa para proyectos (SVG ligeros sin etiquetas encima)
   // ---------------------------------------------------------------------------
   function renderProjectPreview(type) {
     if (type === "sales") {
@@ -235,7 +235,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Render Projects Grid + Segmented Tab Filter
+  // Renderizado de la grilla de proyectos y filtro por pestañas
   // ---------------------------------------------------------------------------
   const projectsGrid = document.getElementById("projects-grid");
   const filterTabs = document.querySelectorAll("[data-project-filter]");
@@ -328,7 +328,7 @@
   renderProjects("all");
 
   // ---------------------------------------------------------------------------
-  // Copy email helper
+  // Copiado rápido de correo electrónico
   // ---------------------------------------------------------------------------
   const copyEmailBtn = document.getElementById("copy-email-btn");
   const copyEmailLabel = document.getElementById("copy-email-label");
@@ -350,7 +350,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Reveal on scroll
+  // Animación de aparición al hacer scroll
   // ---------------------------------------------------------------------------
   const revealNodes = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && revealNodes.length) {

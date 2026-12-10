@@ -1,12 +1,12 @@
 /* ==========================================================================
    Portafolio - Jonathan Barreto
-   Refined Executive Editorial Design System (Light & Dark via light-dark())
+   Sistema de diseño editorial (Modo claro y oscuro con light-dark())
    ========================================================================== */
 
 :root {
   color-scheme: light dark;
 
-  /* Raw palette tokens */
+  /* Tokens base de la paleta */
   --bg-page-light: #f8fafc;
   --bg-page-dark: #070b14;
 
@@ -34,7 +34,7 @@
   --text-muted-light: #475569;
   --text-muted-dark: #94a3b8;
 
-  /* Primary & domain accent palette */
+  /* Paleta de acentos principales y por categoría */
   --accent-light: #1d4ed8;
   --accent-dark: #38bdf8;
 
@@ -75,7 +75,7 @@
   --shadow-portrait-light: 0 24px 52px -18px rgba(29, 78, 216, 0.24);
   --shadow-portrait-dark: 0 28px 60px -18px rgba(0, 0, 0, 0.72);
 
-  /* Semantic tokens resolved automatically by light-dark() */
+  /* Tokens semánticos resueltos automáticamente por light-dark() */
   --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
   --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
   --bg-surface-subtle: light-dark(var(--bg-surface-subtle-light), var(--bg-surface-subtle-dark));
@@ -105,19 +105,19 @@
   --shadow-card: light-dark(var(--shadow-card-light), var(--shadow-card-dark));
   --shadow-portrait: light-dark(var(--shadow-portrait-light), var(--shadow-portrait-dark));
 
-  /* Strict 3-size body scale below the hero */
+  /* Escala tipográfica de 3 tamaños debajo del Hero */
   --text-heading: clamp(1.75rem, 3vw, 2.25rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 
-  /* Native browser UI theming */
+  /* Tematización nativa de controles del navegador */
   accent-color: var(--accent);
   --scrollbar-track: light-dark(#f1f5f9, #0b1220);
   --scrollbar-thumb: light-dark(#94a3b8, #334155);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
-/* Reflect <meta name="color-scheme"> override back into CSS color-scheme */
+/* Refleja el cambio de <meta name="color-scheme"> en el color-scheme de CSS */
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
 }
@@ -126,7 +126,7 @@
   color-scheme: light;
 }
 
-/* Legacy scrollbar fallback */
+/* Respaldo de barra de desplazamiento para navegadores sin scrollbar-color */
 @supports not (scrollbar-color: auto) {
   ::-webkit-scrollbar {
     width: 10px;
@@ -141,7 +141,7 @@
   }
 }
 
-/* Base typography & layout (2 font families: Plus Jakarta Sans + Inter) */
+/* Tipografía y diseño base (2 familias: Plus Jakarta Sans + Inter) */
 html {
   scroll-behavior: smooth;
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -171,7 +171,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Top hero atmospheric wash bleeding to y = 0 */
+/* Fondo atmosférico superior que inicia desde y = 0 */
 .page-hero-surface {
   background-image: var(--hero-wash-light);
 }
@@ -186,7 +186,7 @@ body {
   background-image: var(--hero-wash-dark);
 }
 
-/* Header: borderless at y = 0, clean separation once scrolled */
+/* Encabezado: sin borde en y = 0, con separación limpia al hacer scroll */
 .site-header {
   background-color: transparent;
   border-bottom: 1px solid transparent;
@@ -202,7 +202,7 @@ body {
   -webkit-backdrop-filter: blur(14px);
 }
 
-/* Hero display typography */
+/* Tipografía principal del Hero */
 .hero-title {
   font-size: clamp(2.15rem, 6vw, 4.75rem);
   line-height: 1.05;
@@ -216,7 +216,7 @@ body {
   color: transparent;
 }
 
-/* Section headings & body scale */
+/* Títulos de sección y escala de texto */
 .section-heading {
   font-size: var(--text-heading);
   line-height: 1.15;
@@ -236,7 +236,7 @@ body {
   color: var(--text-muted);
 }
 
-/* Portrait framing with subtle studio aura */
+/* Marco del retrato con resplandor sutil */
 .portrait-aura {
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 28%, transparent), color-mix(in srgb, var(--teal) 24%, transparent));
 }
@@ -246,7 +246,7 @@ body {
   border: 1px solid var(--border-subtle);
 }
 
-/* Surfaces & elevated cards */
+/* Superficies y tarjetas elevadas */
 .surface-band {
   background-color: var(--bg-surface-subtle);
   border-top: 1px solid var(--border-subtle);
@@ -265,7 +265,7 @@ body {
   transform: translateY(-3px);
 }
 
-/* Color-accented skill cards */
+/* Tarjetas de habilidades con acento de color */
 .skill-card {
   position: relative;
   overflow: hidden;
@@ -346,7 +346,7 @@ body {
   border-color: var(--border-subtle);
 }
 
-/* Text & semantic colors */
+/* Colores de texto y estados semánticos */
 .text-ink {
   color: var(--text-primary);
 }
@@ -371,7 +371,7 @@ body {
   color: light-dark(#0a66c2, #60a5fa);
 }
 
-/* Interactive controls */
+/* Controles interactivos */
 .btn-primary {
   background-color: var(--accent);
   color: var(--accent-contrast);
@@ -439,7 +439,7 @@ body {
   text-decoration-color: var(--accent);
 }
 
-/* Connected segmented tab control for project filters */
+/* Control segmentado de pestañas para filtros de proyectos */
 .segmented-control {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -461,7 +461,7 @@ body {
 }
 
 /* ==========================================================================
-   Theme Toggle Icon Branching (CSS-driven, zero dependency on .dark class)
+   Cambio de ícono del tema (controlado por CSS, sin depender de clase .dark)
    ========================================================================== */
 .theme-toggle .theme-option-light {
   display: none;
@@ -488,7 +488,7 @@ body {
   display: inline-flex;
 }
 
-/* Subtle content reveal (never hides above-the-fold hero) */
+/* Animación sutil de aparición (nunca oculta el Hero inicial) */
 .reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -518,7 +518,7 @@ body {
   }
 }
 
-/* Focus ring accessibility */
+/* Anillo de enfoque para accesibilidad */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
